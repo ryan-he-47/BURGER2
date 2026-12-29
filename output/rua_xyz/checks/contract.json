@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-28T17:18:01.709397+00:00",
+  "contract": {
+    "model_requested": "gpt-6.3-astra",
+    "case_order": [
+      "eight",
+      "fish_right",
+      "train_left",
+      "peaks",
+      "fish_left",
+      "train_right",
+      "cue_01",
+      "cue_02"
+    ],
+    "source_sha256": {
+      "lab/cartesian/PROTOCOL.md": "8589c4ae7997b8db3cd5891453b91a2fe154efc5a0d7b6aedabf3e832656102c",
+      "lab/cartesian/xyz_spec.py": "a220e7bf91459c9be48a5e79c12ba3f7ac5f217b77c3d7b36b9f64f6c34ef4f5",
+      "lab/cartesian/xyz_station.py": "cc646aa66f1405e3df24433afd7aa1a5a6a77d5caa0910c0b9408ab9b9b1b58e",
+      "lab/cartesian/xyz_agent.py": "61e5152aa5b9fb85962e58960987f0768ec16e1e2fc049fa68e66ce4817cb3d7",
+      "lab/cartesian/xyz_images.py": "d91720f1e7089cf44ec8d83ce5e95ccf49b92e9f5380752b376923e7314595b8",
+      "lab/cartesian/run.ps1": "258c1438e468494482d9beb295347c5867b3156378a27bdcbc3906cb61cda014",
+      "lab/dual/physics.py": "b277ce12f0b763337bd55c79f5040f618c558322463b343e09ee56e097336719",
+      "lab/rua/experiment.py": "8f8768a65fef09c95b62b868a2e9ff70dff94c0849bbc513c0506f0ad6f2c3bc",
+      "pilot/zero/astra.py": "10c475c3d6cb280f057993e459b83acd147c931aa7abdc9012f00e8f1f76edff"
+    },
+    "text_sha256": {
+      "eight": "69f05465da851ddf0312841aff87a936dd41b907bbd8137a6c4ec5c6a6a477c2",
+      "fish_right": "e8bb0675c740115be7e05b22cb50a0d6e5603faf0f643a0f8c17482e31b4f113",
+      "train_left": "69ac9a9dd5edf68fd9206a656d3b7081d066c87daa6efc11fb3470f489a5067f",
+      "peaks": "ca6f7699248d640c0f98f3affe2897da59bf065fbd7ab4d34ca3fccf60adb73f",
+      "fish_left": "28995d0ea8deec406ea9e3a3c0d16adc27dce3db05dba382e1cf8a377774132e",
+      "train_right": "cfcc3da02629278e5375f4ac90322b2fb126c50e83992c553d023e469eb6ebb5",
+      "cue_01": "fe87e58c78f5d8710918c39a06230edd257acb1f286f0bffede0d20e21d0370d",
+      "cue_02": "fe87e58c78f5d8710918c39a06230edd257acb1f286f0bffede0d20e21d0370d"
+    }
+  }
+}

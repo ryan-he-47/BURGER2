@@ -1,0 +1,74 @@
+{
+  "yellow_mug": {
+    "file": "Room_Essentials_Mug_White_Yellow.tar.gz",
+    "url": "https://storage.googleapis.com/kubric-public/assets/GSO/Room_Essentials_Mug_White_Yellow.tar.gz",
+    "sha256": "1271847f945b99ab1dc5140157886a1455e4754f946283fc187471d378b1b3ce",
+    "size": 4551001,
+    "source": "Google Scanned Objects via Kubric",
+    "license": "CC BY-SA 4.0 (Kubric asset metadata)",
+    "scale_policy": "native metres"
+  },
+  "tall_mug": {
+    "file": "ACE_Coffee_Mug_Kristen_16_oz_cup.tar.gz",
+    "url": "https://storage.googleapis.com/kubric-public/assets/GSO/ACE_Coffee_Mug_Kristen_16_oz_cup.tar.gz",
+    "sha256": "f1235953b32271d9d9cf2111e53f0129a3dd04121e1f42b2401da09404ed69d8",
+    "size": 6016600,
+    "source": "Google Scanned Objects via Kubric",
+    "license": "CC BY-SA 4.0 (Kubric asset metadata)",
+    "scale_policy": "native metres"
+  },
+  "bead_mug": {
+    "file": "Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White.tar.gz",
+    "url": "https://storage.googleapis.com/kubric-public/assets/GSO/Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White.tar.gz",
+    "sha256": "978acb4dc7380804f9edb7c27fe3ea7273e4e9bb75d691c0a047cf5186240552",
+    "size": 2900888,
+    "source": "Google Scanned Objects via Kubric",
+    "license": "CC BY-SA 4.0 (Kubric asset metadata)",
+    "scale_policy": "native metres"
+  },
+  "bottle": {
+    "file": "JarroDophilusFOS_Value_Size.tar.gz",
+    "url": "https://storage.googleapis.com/kubric-public/assets/GSO/JarroDophilusFOS_Value_Size.tar.gz",
+    "sha256": "d9985b7d941fed0051864a501ced5fc368aa5df7a6c92c2c776265f52fc6ea58",
+    "size": 7235439,
+    "source": "Google Scanned Objects via Kubric",
+    "license": "CC BY-SA 4.0 (Kubric asset metadata)",
+    "scale_policy": "native metres"
+  },
+  "coffee_jar": {
+    "file": "Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz.tar.gz",
+    "url": "https://storage.googleapis.com/kubric-public/assets/GSO/Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz.tar.gz",
+    "sha256": "d11b1468564efbdd8c0ba7d410710929a395d34c9383c033bc208c60903e3d0d",
+    "size": 8274423,
+    "source": "Google Scanned Objects via Kubric",
+    "license": "CC BY-SA 4.0 (Kubric asset metadata)",
+    "scale_policy": "native metres"
+  },
+  "ycb_apple": {
+    "file": "013_apple.tgz",
+    "url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/013_apple_google_16k.tgz",
+    "sha256": "46249b76379bae26a6f78861b5568ceed25cf1e397530a313430b1d94d57320c",
+    "size": 5950199,
+    "source": "YCB (Calli et al.)",
+    "license": "CC BY 4.0",
+    "scale_policy": "native metres"
+  },
+  "omni_apple": {
+    "file": "apple_001_model.glb",
+    "url": "https://huggingface.co/datasets/hugging-3d/omniobject3d-3d-objects/resolve/873af2fa7c9996324446acf9413725e9c4d8c741/objects/apple_001/model.glb",
+    "sha256": "6da9ffcb24faf8979b3122d71bf9c2b576f3282613e3caef38d72ece842e8425",
+    "size": 1800904,
+    "source": "OmniObject3D (Wu et al.) via hugging-3d",
+    "license": "CC BY 4.0",
+    "scale_policy": "assumed maximum dimension 80 mm, untextured GLB"
+  },
+  "omni_meta": {
+    "file": "apple_001_metadata.json",
+    "url": "https://huggingface.co/datasets/hugging-3d/omniobject3d-3d-objects/resolve/873af2fa7c9996324446acf9413725e9c4d8c741/objects/apple_001/metadata.json",
+    "sha256": "df6928cf474d3d512703f1eb871d72eabe5f5bf6c93aac7f0154f6fddc5c35de",
+    "size": 2942,
+    "source": "OmniObject3D (Wu et al.) via hugging-3d",
+    "license": "CC BY 4.0",
+    "scale_policy": "assumed maximum dimension 80 mm, untextured GLB"
+  }
+}

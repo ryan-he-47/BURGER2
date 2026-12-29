@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BURGER2 · Drawing around a bottle</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header class="bar"><div class="wrap"><b>BURGER2 <span> / </span> ROBOT USE AGENT</b>
+<nav><a href="read.html">Notes</a><a href="contact-sheet.png">Drawings</a><a href="signal-pair.png">Signal pair</a><a href="runs.csv">CSV</a></nav></div></header>
+<main class="wrap">
+<header class="hero"><div><div class="over">GPT-6.3 ASTRA &nbsp; / &nbsp; TWO PANDA ARMS &nbsp; / &nbsp; MUJOCO SIMULATION</div>
+<h1>Drawing around a bottle</h1>
+<p>One arm rolls the bottle. The other draws across 194° of its circumference. The model chooses the paths and the turns. A calibrated controller handles the grasp, pen alignment and contact force.</p></div>
+<div class="size"><strong>112 × 34</strong><small>mm · target ink bounds</small></div></header>
+<div class="overview"><a href="#all">8/8 within size and centre limits</a>
+<a href="#stability">2/8 passed all physical checks</a>
+<a href="signal-pair.png">2/2 followed the visual cue</a></div>
+<div id="cases" role="group" aria-label="Select a task"></div>
+<section aria-labelledby="title">
+<div class="titleBar"><h2 id="title"></h2><div id="status" aria-live="polite"></div></div>
+<p id="brief"></p>
+<div class="split">
+<div class="player"><video id="film" controls playsinline preload="metadata" aria-label="Two camera views and measured signals, silent, five times real time"></video>
+<div class="videoFoot"><span>JOINT REPLAY &nbsp; • &nbsp; 5×</span><a id="movie">Open MP4 ↗</a></div></div>
+<div class="card drawing"><div class="thin"><h3>Unwrapped surface</h3><span>10 mm grid</span></div>
+<div id="layers" role="group" aria-label="Select drawing layer">
+<button data-layer="ink">Ink</button><button data-layer="roll">By roll</button><button data-layer="paths">Plan</button><button data-layer="auto">Auto roll</button>
+</div>
+<canvas id="paper" width="1536" height="510" role="img" aria-label="Drawing in the bottle chart"></canvas>
+<div id="key"></div>
+<div class="numbers" id="figures"></div>
+<p id="critique"></p>
+</div></div></section>
+<section aria-labelledby="inspect">
+<div class="sectionhead"><div><span class="over">01 &nbsp; / &nbsp; TOOL TRACE</span>
+<h2 id="inspect">What the agent saw</h2></div><div class="links"><a id="prompt">Full prompt</a><a id="raw">Calls</a><a id="agent">Agent report</a></div></div>
+<div class="card pad"><div id="steps" role="group" aria-label="Select a tool call"></div>
+<div class="split tools"><div><div class="views" id="views"></div>
+<p class="small">These are the original camera frames returned after the selected call. The film above uses separate replay cameras.</p></div>
+<div><h3 id="step"></h3><div id="observation"></div><button id="seek">View this action in the film ↑</button>
+<details><summary>Submitted arguments</summary><pre id="args"></pre></details></div></div></div>
+</section>
+<section aria-labelledby="compare">
+<div class="sectionhead"><div><span class="over">02 &nbsp; / &nbsp; COUNTERFACTUALS</span>
+<h2 id="compare">Same drawing, different roll policy</h2></div>
+<div class="links"><a id="metric">Metrics</a><a id="drift">Drift log</a></div></div>
+<div class="split controls"><div class="card pad tableWrap"><table>
+<thead><tr><th>Measurement</th><th>Astra roll</th><th>Auto roll</th></tr></thead>
+<tbody id="compareTable"></tbody></table></div>
+<div class="card pad"><h3>Could a fixed pose work?</h3>
+<p id="bound"></p><div class="meter"><div id="fraction"></div></div>
+<h3>What happens without the pen?</h3><p id="park"></p>
+<p class="small">Auto roll uses the same accepted paths and order. The parked-pen control keeps all holder commands and the original duration. Neither control calls a model.</p></div></div>
+</section>
+<section aria-labelledby="stability">
+<div class="sectionhead"><div><span class="over">03 &nbsp; / &nbsp; INSTRUMENTS</span>
+<h2 id="stability">When did the grip drift?</h2></div>
+<div class="links"><a href="grip-motion.png">Compare all eight</a><a id="timeseries" download>500 Hz data</a></div></div>
+<div class="card pad">
+<div class="panelhead"><div id="channels" role="group" aria-label="Choose a signal">
+<button data-channel="shift_mm">Shift</button><button data-channel="angle_deg">Rotation</button>
+<button data-channel="tip_N">Pen force</button></div><div id="traceLabel"></div></div>
+<p class="small" id="explain"></p>
+<div id="legend"></div>
+<canvas id="chart" role="img" aria-label="Force or motion over simulated time"></canvas>
+<div class="scrub"><label for="moment">Inspect time</label>
+<input id="moment" type="range" min="0" max="10" step="1" value="0">
+<button id="viewMoment">Watch this moment ↑</button></div>
+<p id="traceReadout"></p>
+<p class="small">The shading covers the drawing phase, including pen lifts and turns. Lines show peak values in 50 ms intervals. The times of the first violation and the maximum use the original 2 ms samples. Click the plot to inspect a moment.</p>
+</div>
+<div class="card pad tableWrap" id="solverCard" hidden>
+<div class="panelhead"><h3>How much does the simulator setting matter?</h3><a href="audit/solver.csv">All 24 replays</a></div>
+<p id="solverIntro"></p>
+<table><thead><tr><th>MuJoCo impratio</th><th>Shift</th><th>Rotation</th><th>Peak force</th><th>Physical checks</th></tr></thead>
+<tbody id="solverTable"></tbody></table>
+<p class="small">This post-hoc check holds the model’s tool inputs fixed. The servo reads the new state and recomputes pen motion. Only the original setting counts toward the reported eight trials.</p>
+</div></section>
+<section aria-labelledby="all">
+<div class="sectionhead"><div><span class="over">04 &nbsp; / &nbsp; ALL RUNS</span>
+<h2 id="all">One attempt per instruction or scene</h2></div>
+<div class="links"><a href="PROTOCOL.md">Protocol</a><a href="audit/comparisons.json">Pair checks</a></div></div>
+<div class="card pad tableWrap"><table id="summary"><thead><tr><th>Trial</th><th>Time</th><th>Turns</th><th>Ink width</th><th>Peak force</th><th>Shift</th><th>Slip</th><th>Physical checks</th></tr></thead><tbody></tbody></table></div>
+<p class="small">Shift tracks the bottle chart origin in the gripper frame. Rotation can move this point even when the nominal grip centre hardly translates. The existing limits are 3 mm and 4°. The layout test measures the extent and centre of the recorded ink. Visual notes are qualitative.</p>
+</section>
+<footer>Research prototype · No policy training or hardware experiment. The agent uses a surface chart and a physics controller with direct state access.</footer>
+</main>
+<script src="assets/data.js"></script><script src="charts.js"></script><script src="viewer.js"></script>
+</body></html>

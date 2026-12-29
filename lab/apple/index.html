@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Picking up the apple · BURGER2</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="data.js" defer></script>
+  <script src="apple.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div><b>BURGER2</b><span class="slash">/</span>APPLE STUDY</div>
+    <nav><a href="apple-results.png">All trials</a><a href="REPORT.md">Report</a><a href="scores.csv">Scores ↗</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="eyebrow">GPT-6.3 Astra &nbsp; / &nbsp; Two Panda arms &nbsp; / &nbsp; MuJoCo</div>
+    <h1>Pick up the apple. Draw. Put it back.</h1>
+    <p>The agent chooses each gripper target and every pen waypoint in world coordinates. The apple is free to roll or slip.</p></div>
+    <div class="summary"><strong id="fraction"></strong><span>first attempts completed the lift, drawing in air and return</span></div>
+  </div>
+  <nav class="trials" aria-label="Trials" id="tabs"></nav>
+  <p id="qualifier" role="status"></p>
+  <section class="stage">
+    <div>
+      <video id="film" playsinline controls preload="metadata" aria-label="Simulation replay"></video>
+      <div class="legend"><span id="speed"></span><a id="mp4">Open MP4 ↗</a></div>
+    </div>
+    <aside>
+      <div class="cams" id="mapChoice"><button aria-pressed="true" id="mapView">Contact map</button><button aria-pressed="false" id="topView">Final camera</button></div>
+      <img id="marks" width="540" height="336" alt="Ink from recorded contact samples">
+      <div id="metrics"></div>
+      <small id="markNote"></small>
+    </aside>
+  </section>
+  <section class="paper chart">
+    <div class="line"><h2>When did the pen touch?</h2><span id="clock"></span></div>
+    <div class="traces" id="traces"></div>
+    <input aria-label="Seek to robot time" type="range" min="0" step="1" value="0" id="scrub">
+    <div class="legend"><span>Drag to seek in robot time. The dashed lines mark the 60 mm lift, 0.5 N pad and 1.60 N pen thresholds.</span><span id="duration"></span></div>
+    <div id="stats"></div>
+    <small>Plots sample the replay at 50 Hz and include ink transitions and force trips. Metrics use all 500 Hz samples. The agent receives pen force summaries at 5 Hz after each action.</small>
+  </section>
+  <section class="analysis">
+    <div class="line"><h2>What did Astra command?</h2><a id="prom">Read the exact prompt ↗</a></div>
+    <p id="instruction"></p>
+    <div class="paper">
+      <div class="rail"><div><h3>Right hand</h3><small>Choose a row to see the observation returned after that action. Distances are in mm. Pad readings are in N.</small></div></div>
+      <div class="scroll"><table><thead><tr><th>Call</th><th>Target X</th><th>Y</th><th>Z</th><th>Gap sent</th><th>Gap measured</th><th>−Y pad</th><th>+Y pad</th></tr></thead><tbody id="hand"></tbody></table></div>
+      <div class="controls">
+        <button id="prev" aria-label="Previous call">←</button>
+        <select id="call" aria-label="All model calls"></select>
+        <button id="next" aria-label="Next call">→</button>
+        <button id="seek">Play from this call</button>
+      </div>
+      <div class="pair">
+        <div><div class="cams" id="cams"></div><a id="photo"><img id="sensor" alt="Unmodified camera view sent to Astra" width="480" height="360"></a>
+          <small id="when"></small>
+        </div>
+        <div class="io">
+          <div class="line"><h3>Arguments and reply</h3><a id="log">All calls ↗</a></div>
+          <pre id="json"></pre>
+        </div>
+      </div>
+      <details><summary>Agent’s final message</summary><p id="answer"></p></details>
+    </div>
+  </section>
+  <div class="notes">
+    <section><h3>What the agent knew</h3><p>The prompt gives camera calibration, world axes, tool limits and the requested drawing size. Two fixed RGB views have pixel rulers. Each wrist has a camera. The gripper reports its gap and pad loads. The apple’s dimensions and pose, the stand load and the ink map are private to the evaluator.</p></section>
+    <section><h3>What the controller did</h3><p>The driver interpolates poses, solves inverse kinematics and holds joint targets. The hand may move only with the pen parked high and unloaded. A force above 1.60 N cancels the remaining pen path and commands a 12 mm lift. The agent must issue the next motion.</p></section>
+    <section><h3>What these trials establish</h3><p>Two first attempts completed a short sequence on a rigid scan resting on a fitted stand. These trials use a known gripper orientation. The model did not need to reorient the apple while drawing. The three locations and motifs vary together. The continuation is separate.</p></section>
+  </div>
+  <footer><span>BURGER2 &nbsp; / &nbsp; Simulation record</span>
+  <nav><a href="PROTOCOL.md">First attempts</a><a href="RESUME.md">Continuation</a><a href="apple_verify.py">Verify locally</a><a href="scores.json">JSON</a></nav></footer>
+</main>
+</body></html>

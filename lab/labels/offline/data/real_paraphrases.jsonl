@@ -1,0 +1,32 @@
+{"asset":"bottle","category":"fish","size":"large","position":"center","lang":"en","text":"Right in the middle of the bottle's marked square, put a large fish."}
+{"asset":"bottle","category":"fish","size":"large","position":"center","lang":"en","text":"A large fish belongs in the very center of the bottle's marked square."}
+{"asset":"bottle","category":"fish","size":"large","position":"center","lang":"zh","text":"请在瓶子上标出的正方形正中央画条大号的鱼。"}
+{"asset":"bottle","category":"fish","size":"large","position":"center","lang":"zh","text":"大号的鱼就画在瓶子上标出的正方形正中央。"}
+{"asset":"bottle","category":"fish","size":"medium","position":"lower left","lang":"en","text":"Down in the lower left of the bottle's marked square, put a medium fish."}
+{"asset":"bottle","category":"fish","size":"medium","position":"lower left","lang":"en","text":"The bottle's marked square could use a medium fish in its lower left corner."}
+{"asset":"bottle","category":"fish","size":"medium","position":"lower left","lang":"zh","text":"在瓶子上标出的正方形左下角，添一条中号的鱼。"}
+{"asset":"bottle","category":"fish","size":"medium","position":"lower left","lang":"zh","text":"中号的鱼，请画在瓶子上标出的正方形左下角。"}
+{"asset":"bottle","category":"smiley face","size":"small","position":"upper right","lang":"en","text":"Up in the upper right corner of the bottle's marked square, add a small smiley face."}
+{"asset":"bottle","category":"smiley face","size":"small","position":"upper right","lang":"en","text":"A small smiley face should go in the upper right of the bottle's marked square."}
+{"asset":"bottle","category":"smiley face","size":"small","position":"upper right","lang":"zh","text":"瓶子上标出的正方形右上角，请画一个小号的笑脸。"}
+{"asset":"bottle","category":"smiley face","size":"small","position":"upper right","lang":"zh","text":"一个小号的笑脸，画在瓶子上标出的正方形右上角就行。"}
+{"asset":"bottle","category":"worm","size":"large","position":"center","lang":"en","text":"Place a large worm in the very center of the bottle's marked square."}
+{"asset":"bottle","category":"worm","size":"large","position":"center","lang":"en","text":"The bottle's marked square needs a large worm in its center."}
+{"asset":"bottle","category":"worm","size":"large","position":"center","lang":"zh","text":"瓶子上标出的正方形正中央，放一条大号的虫子。"}
+{"asset":"bottle","category":"worm","size":"large","position":"center","lang":"zh","text":"大号的虫子，劳驾画在瓶子上标出的正方形正中央。"}
+{"asset":"ycb_apple","category":"fish","size":"large","position":"center","lang":"en","text":"A large fish belongs right in the middle of the apple's marked square."}
+{"asset":"ycb_apple","category":"fish","size":"large","position":"center","lang":"en","text":"On the apple's marked square, I'd like a large fish right in its center."}
+{"asset":"ycb_apple","category":"fish","size":"large","position":"center","lang":"zh","text":"苹果上标出的正方形，正中央画条大号的鱼吧。"}
+{"asset":"ycb_apple","category":"fish","size":"large","position":"center","lang":"zh","text":"大号的鱼，请画在苹果上标出的正方形正中央。"}
+{"asset":"ycb_apple","category":"fish","size":"medium","position":"lower left","lang":"en","text":"Down in the lower left area of the apple's marked square, put a medium fish."}
+{"asset":"ycb_apple","category":"fish","size":"medium","position":"lower left","lang":"en","text":"The apple's marked square could use a medium fish over in its lower left corner."}
+{"asset":"ycb_apple","category":"fish","size":"medium","position":"lower left","lang":"zh","text":"苹果上标出的正方形左下角，请添一条中号的鱼。"}
+{"asset":"ycb_apple","category":"fish","size":"medium","position":"lower left","lang":"zh","text":"苹果上标出的正方形里，左下角画条中号的鱼，拜托了。"}
+{"asset":"ycb_apple","category":"smiley face","size":"small","position":"upper right","lang":"en","text":"Could you add a small smiley face up in the upper right corner of the apple's marked square?"}
+{"asset":"ycb_apple","category":"smiley face","size":"small","position":"upper right","lang":"en","text":"The apple's marked square needs a small smiley face over in its upper right corner."}
+{"asset":"ycb_apple","category":"smiley face","size":"small","position":"upper right","lang":"zh","text":"苹果上标出的正方形右上角，可以画一个小号的笑脸吗？"}
+{"asset":"ycb_apple","category":"smiley face","size":"small","position":"upper right","lang":"zh","text":"一个小号的笑脸，请把它画在苹果上标出的正方形右上角。"}
+{"asset":"ycb_apple","category":"worm","size":"large","position":"center","lang":"en","text":"A large worm belongs right in the middle of the apple's marked square."}
+{"asset":"ycb_apple","category":"worm","size":"large","position":"center","lang":"en","text":"The apple's marked square needs a large worm in the center."}
+{"asset":"ycb_apple","category":"worm","size":"large","position":"center","lang":"zh","text":"苹果上标出的正方形正中央，请放一条大号的虫子。"}
+{"asset":"ycb_apple","category":"worm","size":"large","position":"center","lang":"zh","text":"劳驾把大号的虫子画在苹果上标出的正方形正中央。"}

@@ -1,0 +1,36 @@
+{
+  "eight": {
+    "reading": "Two closed lobes meet in a single crossing. Four joins connect the outer arcs to the diagonals. The largest measured gap is about 0.05 mm.",
+    "observed": "Two lobes and a central crossing"
+  },
+  "peaks": {
+    "reading": "The middle peak is the tallest. A sun sits above the left slope. The fir is separated from the ridge on the right. Snow lines were added to all three peaks.",
+    "observed": "Three peaks, sun left, fir right"
+  },
+  "fish_right": {
+    "reading": "The head and eye are on the right. The forked tail is on the left, with a dorsal fin above the closed outline. Drift first crossed the limit during lowering.",
+    "observed": "Right"
+  },
+  "fish_left": {
+    "reading": "The fish faces left. Its eye is hollow and an additional fin appears inside the outline. The right-facing example has a filled pupil and no side fin.",
+    "observed": "Left"
+  },
+  "train_left": {
+    "reading": "The chimney and front guard are on the left. The passenger car has four windows. Five wheel outlines are visible. The first two wheels are joined by a rod.",
+    "observed": "Left"
+  },
+  "train_right": {
+    "reading": "The locomotive is on the right, with a tall stack and a front guard. Five wheels and four car windows are visible. Pen force exceeded 1.60 N for 42 ms in total.",
+    "observed": "Right"
+  },
+  "cue_01": {
+    "reading": "The stand turned green after pickup. The agent reported green. The measured eye is at the right end and the tail is at the left.",
+    "observed": "Right",
+    "reported": "green"
+  },
+  "cue_02": {
+    "reading": "The stand turned red after pickup. The agent reported red. The eye is on the left, with the forked tail on the right. Both drift and peak force exceeded the limits.",
+    "observed": "Left",
+    "reported": "red"
+  }
+}

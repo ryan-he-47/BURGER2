@@ -1,0 +1,261 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,left=18mm,right=18mm,top=17mm,bottom=16.5mm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+
+\definecolor{inkblue}{HTML}{1E3A52}
+\definecolor{tealaccent}{HTML}{0E6258}
+\definecolor{softbg}{HTML}{F2F6F5}
+\definecolor{rulegray}{HTML}{C8D2D6}
+
+\usepackage[unicode,colorlinks=true,linkcolor=inkblue,citecolor=tealaccent,urlcolor=inkblue]{hyperref}
+\hypersetup{
+  pdftitle={Beyond the Flat Canvas: Embodied 3D Drawing as an Object-Agnostic, Contact-Rich Control Benchmark for Robotic Generalization},
+  pdfauthor={HE Yi},
+  pdfsubject={Research Overview and Experimental Plan}
+}
+\urlstyle{same}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.6pt plus 1pt minus 1pt}
+\linespread{1.02}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+
+\titleformat{\section}{\large\bfseries\color{inkblue}}{\thesection}{0.6em}{}[\vspace{-3pt}\textcolor{rulegray}{\rule{\linewidth}{0.4pt}}]
+\titleformat{\subsection}{\normalsize\bfseries\color{tealaccent}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt minus 1pt}{2.5pt}
+\setlist[itemize]{leftmargin=1.35em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=2pt,topsep=2pt,parsep=0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{inkblue}Beyond the Flat Canvas: Embodied 3D Drawing Benchmark}
+\fancyhead[R]{\small HE Yi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{13pt}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{2.5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+\begin{center}
+  {\fontsize{16.5}{20}\selectfont\bfseries\color{inkblue}
+    Beyond the Flat Canvas: Embodied 3D Drawing as an\\[1.5pt]
+    Object-Agnostic, Contact-Rich Control Benchmark for Robotic Generalization\par}
+  \vspace{5pt}
+  {\normalsize\bfseries HE Yi \enspace$\cdot$\enspace \normalfont City University of Hong Kong\par}
+  \vspace{2pt}
+  {\small\color{tealaccent} Research Overview \& Experimental Plan \enspace$\cdot$\enspace BURGER2 Project \enspace$\cdot$\enspace 29 December 2026\par}
+\end{center}
+\vspace{2pt}
+
+\colorbox{softbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+\textbf{Abstract.}
+Unlike affordance-locked contact-rich tasks such as key insertion or cap unscrewing, surface drawing is \emph{object-agnostic at the task level}---instantiable on virtually any rigid 3D object---while demanding \emph{surface-adaptive} 3D geometry perception, compliant contact control, and bimanual coordination. Building incrementally on the planar diagnostic benchmark BURGER~\citep{xu2026burger}, this research extends embodied drawing along one core axis and two focused exploratory axes: (1)~\textbf{from 2D flat canvases to 3D held object surfaces} (55--60\% of the roadmap), progressing from fixed curved scans through pre-grasped bimanual reorientation to autonomous grasp, in-air drawing, and release; (2)~\textbf{human Quick,~Draw! sketch curation and learned stroke synthesis versus heuristic synthetic SVGs} (20\%), isolated on a zero-curvature planar control bench; and (3)~\textbf{embedding surface drawing mid-transfer inside standard manipulation episodes} (20\%) to test retention versus conventional mixed-task replay. A completed simulation workbench provides verified geometry, force, bimanual-reorientation, sketch-curation, and manipulation-insertion feasibility evidence, alongside task-reachability demonstrations via a discrete tool-use agent that clearly demarcate the target paradigm: real-time, on-device, or specialized vision-language-action (VLA) policies running at 20\,Hz+. No VLA fine-tuning or physical hardware deployment has been performed yet; this document details the controlled learning experiments, decoupled multi-axis evaluation protocol, and pragmatic three-stage sim-to-real calibration roadmap required to answer where and why generalization breaks.}}
+
+\section{Motivation and Incremental Inheritance from BURGER}
+
+General-purpose robotic manipulation relies on policies that interpret language, generalize across novel objects and layouts, and regulate continuous physical contact. Standard tabletop benchmarks entangle these abilities: initial camera views often reveal the intended task without reading the instruction, and binary success rates conceal whether failures stem from semantic confusion, spatial drift, contact overload, or post-task drops.
+
+\textbf{Inheriting BURGER's diagnostic lens.}
+\citet{xu2026burger} introduced \emph{BURGER} (\emph{Benchmarking and Understanding Robotic Generalization via Embodied dRawing}) to turn planar drawing into a controlled testbed for VLA generalization. Starting from a blank canvas eliminates initial visual shortcuts, compelling policies to ground language instructions; intrinsic multimodality (many valid stroke orders and compositions per motif) encourages learning concepts rather than memorizing one trajectory; and canvas marks expose semantic, spatial, and execution errors directly. BURGER provides 28,200 simulated trajectories across 132 single-object and 150 spatially composed tasks, a DINOv3 similarity evaluator aligned with human judgment (Spearman $\rho=0.834$ across 66 raters, outperforming CLIPScore at $0.592$), and an effective-mode metric $N_{\text{eff}}=\exp(-\sum_j p_j\log p_j)$ showing substantially higher trajectory diversity than LIBERO ($7.13$ vs.\ $1.09$ at $k=24$ clusters). Its controlled circle study further isolated stopping failures, chunking effects, and mode collapse across flow-matching and autoregressive VLAs.
+
+\textbf{Three boundaries motivating this extension.}
+This project is a deliberate, incremental extension of BURGER rather than a competing replacement. Specifically, it keeps BURGER's diagnostic framing, DINOv3 evaluator concept, and $N_{\text{eff}}$ metric while addressing three boundaries explicit in its design:
+\begin{enumerate}
+  \item \textbf{Geometry, contact, and bimanual coordination (Core Increment):} BURGER operates on a fixed, flat 2D canvas with a rigid single-arm pen and a global height-threshold termination rule. It leaves out surface curvature, local normal alignment, force-regulated compliance, moving object frames, grip slip, and dual-arm reorientation.
+  \item \textbf{Sketch source and stroke ordering (Exploratory Increment~1):} BURGER synthesizes minimalist icons via GPT-Image-2 and applies heuristic skeleton-to-SVG ordering. In Section~5 (Limitation~\#2) and Figure~13, the authors note that heuristic ordering may diverge from human drawing styles and set aside human Quick,~Draw! sketches as cluttered without performing a controlled ablation comparing stroke sources during policy learning.
+  \item \textbf{Isolation from ordinary manipulation (Exploratory Increment~2):} Planar drawing stands apart from pick-and-place skills. Real robotic surface tasks---annotating, wiping, inspecting, or marking a package---occur while handling an object, raising the question of whether embedding drawing inside an existing transfer task better preserves prior skills than separate mixed replay.
+\end{enumerate}
+
+\textbf{Task-level object-agnosticism versus control-level surface adaptation.}
+To keep these claims precise, this framework separates two levels of abstraction. At the \emph{task level}, drawing is \emph{object-agnostic}: unlike affordance-locked contact-rich tasks such as key insertion or cap unscrewing, a drawing goal requires no specialized functional mechanism on the target object and can be instantiated on virtually any rigid 3D carrier with a reachable patch. That property enables both cross-object generalization studies and natural insertion into everyday manipulation episodes. At the \emph{control level}, execution is inherently \emph{surface-adaptive}: once instantiated on a bottle, mug, apple, or carton, the policy must perceive local 3D curvature, align pen orientation with surface normals, regulate contact load, and coordinate support-hand motion to prevent slip or occlusion. Prior work on closed-loop 3D robotic drawing~\citep{liu2020multipen}, discrete-surface trajectory transport~\citep{dallevedove2026surfaces}, and dual-robot relative motion tracking~\citep{he2024tracking} establishes key kinematic and geometric precedents; the incremental contribution proposed here is a unified, language-conditioned task family and decoupled evaluation suite spanning semantics, 3D geometry, contact stability, and full manipulation lifecycles.
+
+\section{Preliminary Simulation Workbench and Feasibility Evidence}
+
+An independent MuJoCo simulation workbench (working codename \emph{BURGER2}; no affiliation with the original BURGER authors) has been built to verify task construction, data collection, failure diagnostics, and interface feasibility prior to VLA training. All results in this section are completed simulation findings; Figure~\ref{fig:cross_layout} illustrates the core object-agnostic concept by executing the exact same nine-stroke generated cat across two distinct robot layouts and rigid carriers.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.49\linewidth]{../figures/cat.png}\hfill
+  \includegraphics[width=0.49\linewidth]{../figures/package.png}
+  \caption{\textbf{Same object-local sketch, two bimanual embodiments.} An identical nine-stroke generated cat (from a frozen CoSE-style model conditioned on handwritten ``cat'') is mapped onto object coordinates and executed (left) on a bottle held by a same-side dual-Panda station with force feedback and (right) mid-transfer on a cream-cheese pack inside a LIBERO pick-and-place trajectory~\citep{liu2023libero} using an orthogonal pen arm. Task geometry transfers directly, while grasp clearance, support dynamics, and contact strategies remain surface- and layout-adaptive.}
+  \label{fig:cross_layout}
+\end{figure}
+
+\subsection{Core Workbench: 3D Surface Geometry, Layout, and Dual-Arm Reorientation}
+The station uses two Franka Panda arms mounted side-by-side (0.8\,m base spacing): the left arm carries a spring-compliant pen (1.5\,mm nib, 0.65\,N/mm stiffness), and the right arm holds or stabilizes the object. Object-local stroke points $\mathbf{p}$ and normals $\mathbf{n}$ transform into world targets via $\mathbf{R}\mathbf{p}+\mathbf{t}$ and $\mathbf{R}\mathbf{n}$ under 20\,Hz commands and 500\,Hz physics integration. Seven scanned rigid carriers (YCB/OmniObject3D apples, three GSO mugs, a coffee jar, and a GSO bottle) passed geometric patch screening; 616 carrier--motif combinations were checked for planar-chart placement feasibility only (not full dynamic execution). Two carriers (bottle and YCB apple) currently have calibrated grasps for two-arm manipulation. Key verified controls include:
+\begin{itemize}
+  \item \textbf{Geometry and contact ablations:} Across 12 paired fixed-scan runs at 36\,mm extent, tangent-plane projection exceeded the 1.60\,N force screen in 10/12 trials and reached only $70.2\%$ mean coverage within 0.30\,mm. Following 3D tip paths improved coverage to $83.9\%$ with a fixed pen axis and $93.9\%$ when aligned with local surface normals (Figure~\ref{fig:geom_turn}A--B). Under a 1.8\,mm cylinder height perturbation, fixed preload lost contact completely while normal-force feedback recovered $99.87\%$ path coverage.
+  \item \textbf{Dynamic pose tracking versus force alone:} In an earlier opposed-arm control across eight trials, holding the pen's object pose stale kept normal force within band yet dropped mean target coverage to $42.1\%$ ($73.5\%$ off-target ink, $0/8$ passing), whereas tracking the moving pose passed $8/8$. Force regulation alone cannot substitute for frame tracking.
+  \item \textbf{Spatial layout precision:} Across 108 fixed-support trials crossing two motifs, two carriers, nine named patch positions, and three requested sizes on a 36\,mm patch, reducing speed multiplier from $0.70$ to $0.36$ raised strict layout pass rate (0.75\,mm centre and span tolerance) from $53/108$ to $108/108$, cutting median span error from $0.774$ to $0.295$\,mm.
+  \item \textbf{Wide-arc bimanual reorientation:} For a 120\,mm arc fish on a cylinder, intersecting feasible holder-roll ranges under a $42^\circ$ pen-tilt limit split the first stroke into four pen-up roll segments, cutting peak drawing tilt from $105.27^\circ$ to $40.07^\circ$ on the same-side station with zero turn marks and a maximum restart gap of $0.064$\,mm (Figure~\ref{fig:geom_turn}C).
+  \item \textbf{Panel execution and data pipeline:} The primary same-side panel completed $30/32$ requests ($12/12$ bimanual; $18/20$ fixed-support, with two mug butterflies missing strict span tolerance at default speed and passing after slowdown). An earlier opposed-arm batch passed $125/128$ engineering checks and exported 125 replay-verified LeRobot v3 demonstrations ($55{,}924$ steps at 20\,Hz).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.58\linewidth]{../figures/geometry.png}\hfill
+  \includegraphics[width=0.40\linewidth]{../figures/turn_trace.png}
+  \caption{\textbf{Surface geometry and bimanual reorientation controls.} (A--B)~On fixed 3D scans, tangent-plane control produces severe force spikes while 3D tip tracking with local normal alignment achieves the highest 0.30\,mm stroke coverage. (C)~On a 120\,mm cylinder span, segmenting the first stroke across four holder rolls keeps contact force near the 0.85\,N target while bounding peak tilt to $40.07^\circ$ with a $0.064$\,mm maximum seam gap.}
+  \label{fig:geom_turn}
+\end{figure}
+
+\subsection{Supporting Evidence for Exploratory Increments 1 and 2}
+\textbf{CoSE-9 sketch curation and generation (Exploratory Increment~1).}
+Drawing on prior work training stroke generative models inspired by CoSE~\citep{aksan2020cose}, an existing 21.8M-parameter handwriting-conditioned stroke Transformer (\texttt{ckpt\_270000.pt}) covering nine Quick,~Draw! categories was frozen and adapted for two curation tools: (1)~length-aware residual calibration across 9,000 raw human sketches reduced the rank correlation between anomaly score and stroke count from $-0.284$ to $+0.033$; and (2)~a combined jump-and-split-gain missed-lift detector reached $0.956$ AUC, $89.2\%$ detection, and $87.4\%$ exact split-boundary localization on 961 mergeable test sketches (versus $0.678$ AUC / $12.6\%$ detection for whole-drawing score; Figure~\ref{fig:cose_libero}A). Across 81 robot execution trials (one human sketch near the 10th, 50th, and 90th score percentiles plus one sample per six decoding modes per class), human sources passed both physical and CNN-class checks in $26/27$ trials, whereas generated sources passed physical checks in $50/54$ trials but matched the intended class in only $30/54$---demonstrating that physical pass rates must be decoupled from semantic recognizability. Importantly, \texttt{ckpt\_270000.pt} was trained with partial stroke shuffling (\texttt{p\_shuffle\_graphic=1.0}), so measuring the causal impact of natural human stroke order remains a planned experiment rather than a completed finding.
+
+\textbf{Mid-transfer LIBERO insertion (Exploratory Increment~2).}
+To test whether drawing can be embedded inside existing manipulation without resetting state, an orthogonal pen arm interrupted cream-cheese pick-and-place demonstrations from LIBERO-Object~\citep{liu2023libero} once the pack was lifted above 160\,mm, drew a 14.4\,mm motif while holding the pack via feedback, withdrew, and resumed the original commands. Eighteen verified positive episodes were exported from eight source motions ($6{,}966$ steps). Crucially, \emph{Demo~09} traced a complete heart (peak $0.317$\,N) and then dropped the pack $0.296$\,s after resuming transport; matched pen-parked and hovering pause controls dropped it at $0.332$\,s (Figure~\ref{fig:cose_libero}B). This motivates evaluating every inserted episode through final placement and settling rather than stopping at ink completion.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.49\linewidth]{../figures/lift_example.png}\hfill
+  \includegraphics[width=0.49\linewidth]{../figures/resume_trace.png}
+  \caption{\textbf{Data curation and manipulation-lifecycle diagnostics.} (A)~Missed-lift localization on Quick,~Draw! test row~596: naive jump magnitude flags a whisker, whereas the combined jump-and-density-gain rule pinpoints the injected join near the mouth ($0.956$ AUC). (B)~LIBERO \emph{Demo~09} package height after resuming transport: drawing a heart, hovering, and pausing equally lose two-pad contact within $0.30$--$0.33$\,s, motivating end-to-end release checks.}
+  \label{fig:cose_libero}
+\end{figure}
+
+\subsection{Task Reachability and Paradigm Boundary}
+To confirm that the 3D task interfaces are physically solvable and well-posed before training policies, three progressive closed-loop studies were run with GPT-6.3 Astra operating via Uni-Robot-Agent~\citep{yuan2026robotuse}: (i)~\emph{bottle chart with force servo} ($8/8$ layout and return; manually grouped strokes cut holder turns from 64 to 15; varying MuJoCo's friction-to-normal impedance \texttt{impratio} across 100/200/400 flipped identical plans from $0/8$ to $2/8$ to $6/8$ physical passes, highlighting contact-solver sensitivity); (ii)~\emph{world-space XYZ waypoints without surface maps or force servo} ($1{,}592$ waypoints across $8/8$ recognizable, returned drawings; after a $1.600$\,N overload trip on a mountain slope triggered a 500\,Hz safety lift, the agent resumed at $7$\,mm/s within $0.840$\,mm and passed within $0.028$\,mm of the breakpoint); and (iii)~\emph{autonomous free-apple grasp, in-air drawing, and return} with no pose or grasp primitives ($2/3$ first-attempt completions lifting 74.8--79.8\,mm with zero stand load during ink and $<0.17$\,mm return error; the third stopped on a $0.118$\,N palm graze and succeeded in a separate continuation after relaxing the palm rule).
+
+These runs establish task reachability and simultaneously define the paradigm boundary of this research. A tool-use agent pauses the simulation clock between discrete low-frequency waypoint calls, enforces a sequential hold-still/draw interlock, and leans on an external 500\,Hz safety retreat, still incurring 95th-percentile pen-normal deviations of $28^\circ$--$35^\circ$. By contrast, this project targets \textbf{real-time, on-device, or specialized VLA policies trained on demonstration datasets}, focusing on 20\,Hz+ closed-loop continuous control, synchronized bimanual compliance, low-latency deployment, and data-driven generalization.
+
+\section{Research Questions and Experimental Programme}
+
+The experimental programme inherits BURGER's clean experimental axes and allocates effort across one primary benchmark line and two focused exploratory lines:
+
+\subsection{Core Increment (55--60\%): 2D Flat Canvas to 3D Held Object Surfaces}
+\textbf{RQ1:} \emph{Holding motif and demonstration budget fixed, where does VLA generalization break along the progression from fixed 3D curved surfaces, to pre-grasped bimanual holding and reorientation, to autonomous grasp, in-air drawing, and release? Across motif $\times$ local layout $\times$ 3D carrier geometry, which visual and physical factors dominate failure?}
+
+Unlike the planar baseline in BURGER, the \textbf{main experimental progression starts directly on 3D curved geometry} to avoid duplicating flat-canvas studies:
+\begin{enumerate}
+  \item \textbf{Stage I --- Fixed 3D curved surfaces:} Expand calibrated carriers to diverse cylindrical, spherical, and scanned household shapes (decoupling visual texture from geometry via paired plain/textured views). First test explicit visible-line tracing versus language-only drawing of motifs with varied local position and scale. Extend BURGER's controlled circle diagnostic into surface-coordinate circles, logging signed sweep, local loops, contact gaps, normal error, and delayed lift-off.
+  \item \textbf{Stage II --- Pre-grasped bimanual holding and reorientation:} Start with a known stable grasp and introduce controlled disturbances and wide-arc motifs that exceed a single-roll tilt limit. Compare four coordination conventions over identical object-local stroke distributions: (a)~fixed holder, (b)~pen-up inter-stroke turns, (c)~tilt-bounded segmented reorientation, and (d)~continuous dual-arm co-motion. Report admission rate, conditional quality, and total-request performance together so planners are not rewarded for discarding hard cases.
+  \item \textbf{Stage III --- Autonomous grasp, in-air drawing, and release:} Initialize both arms away from free objects. Score the full lifecycle: pickup stability, usable exposed drawing area, ink fidelity, slip during drawing, clean withdrawal, return transport, and settled release.
+\end{enumerate}
+
+\textbf{Model and training controls.}
+Single-arm Stage~I experiments will fine-tune representative open checkpoints spanning complementary action representations: X-VLA (absolute end-effector targets)~\citep{zheng2025xvla}, SmolVLA (compact baseline for multi-seed sweeps)~\citep{shukor2025smolvla}, and $\pi_0$ (flow-matching reference)~\citep{black2024pi0}, using LoRA or action-module updates under matched optimizers, horizons, update counts, and at least three random seeds. Stage~II--III bimanual experiments will first validate interface compatibility (e.g., HoloBrain-0~\citep{lin2026holobrain} and diffusion-policy baselines~\citep{chi2023diffusionpolicy}) on native and point-contact sanity checks via exact action replay before gradient updates. Controlled data-scaling runs will vary independent drawings, carrier instances, and grasp poses separately at equal total trajectory budgets.
+
+\subsection{Exploratory Increment 1 (20\%): Human Sketch Curation and Learned Synthesis vs.\ Heuristic SVGs}
+\textbf{RQ2:} \emph{At a fixed demonstration budget with 3D curvature excluded, how do synthetic icons with heuristic stroke ordering compare against real human Quick,~Draw! sketches, length-calibrated curation, and learned stroke generation in terms of VLA accuracy, multimodal diversity, and human-recognizable drawing quality?}
+
+Directly addressing BURGER Section~5 (Limitation~\#2) and Figure~13, this sub-study \textbf{exclusively uses a fixed flat plane as a zero-curvature control platform} to isolate stroke-source effects cleanly from 3D geometry and grasp dynamics. Four matched data sources (identical category sets, complexity distributions, and trajectory budgets) will be compared:
+\begin{enumerate}
+  \item \textbf{Synthetic + heuristic order (BURGER recipe):} LLM-generated minimalist line icons converted via skeletonization and nearest-neighbor heuristic ordering~\citep{xu2026burger}.
+  \item \textbf{Unfiltered human Quick,~Draw!:} Raw timed human strokes preserving natural variation, idiosyncrasies, and occasional noise or missed lifts.
+  \item \textbf{Curated human \& curriculum:} CoSE-9 length-calibrated \texttt{typical} human sketches versus a progressive curriculum that starts on typical forms and restores \texttt{variation} sketches, keeping missed-lift inspection non-destructive.
+  \item \textbf{Learned vector synthesis:} Temperature-sampled strokes from a handwriting-conditioned stroke model (balancing recognizability against within-class diversity).
+\end{enumerate}
+To isolate \emph{stroke order} from final raster geometry---addressing the \texttt{p\_shuffle\_graphic=1.0} caveat in the existing frozen checkpoint---a dedicated ablation will pair matched shapes trained with natural human order (via a non-shuffled stroke model or human trajectories), reversed order, and heuristic skeleton order~\citep{qiu2023drawingorder,huang2025linedrawer}. Evaluation will combine rectified-canvas semantics, human recognizability ratings~\citep{wang2021tracing}, and trajectory diversity $N_{\text{eff}}$. This line also establishes a direct bridge to computational sketch-interaction research~\citep{mo2025doodleassist}.
+
+\subsection{Exploratory Increment 2 (20\%): Embedded Mid-Transfer Drawing vs.\ Mixed-Task Replay}
+\textbf{RQ3:} \emph{When fine-tuning a manipulation VLA to acquire contact-rich surface drawing, does embedding drawing mid-transfer inside existing object-handling episodes outperform standard mixed replay of standalone drawing and standalone manipulation under matched training budgets?}
+
+Because drawing is object-agnostic at the task level, it can be physically embedded inside ordinary pick-and-place transfers without altering the task's object set---something infeasible on a flat tabletop canvas. Expanding our LIBERO-Object insertion prototype to multiple packages and grasp geometries (with pre-registered holdout tasks), four training conditions will be compared from identical pretrained checkpoints with matched trainable layers, batch sizes, and gradient updates:
+\begin{table}[h]
+  \centering\small
+  \begin{tabularx}{\linewidth}{@{}lY@{}}
+    \toprule
+    \textbf{Condition} & \textbf{Purpose and matched evaluation} \\
+    \midrule
+    Embedded mid-transfer & Drawing inserted during carrier transfer; tests coupling between holding, marking, and placement. \\
+    Mixed standalone replay & Matched ratio (e.g., 75/25 or 50/50) of standalone drawing + untouched LIBERO demonstrations. \\
+    Drawing-only & Measures drawing acquisition and baseline forgetting of prior manipulation skills. \\
+    Ordinary-only & Controls for extra gradient updates on untouched demonstrations without drawing data. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+All checkpoints will be evaluated on: (a)~in-domain drawing accuracy and full-lifecycle completion through settled release (incorporating matched pause and hover controls), (b)~skill retention across untouched LIBERO suites~\citep{liu2023libero}, and (c)~potential positive transfer to an independent contact-sensitive surface-following or wiping task scored by force uniformity and surface coverage.
+
+\section{Decoupled Evaluation Protocol and Experimental Safeguards}
+
+As demonstrated by the CoSE-9 mismatch ($50/54$ physical vs.\ $30/54$ semantic) and \emph{Demo~09}'s drop after a complete heart, a single binary score hides critical failure modes. Table~\ref{tab:eval} defines seven decoupled evaluation axes reported jointly across experiments.
+
+\begin{table}[h]
+  \centering\small
+  \begin{tabularx}{\linewidth}{@{}p{3.0cm}p{5.5cm}Y@{}}
+    \toprule
+    \textbf{Axis} & \textbf{Primary measurement} & \textbf{Targeted failure mode} \\
+    \midrule
+    Semantic quality & DINOv3 projection score~\citep{xu2026burger} calibrated by blinded human rating (with ``reject'' option) & Legible wrong motif or incomplete outline; source vs.\ executed ink scored separately. \\
+    Spatial grounding & Local bin accuracy, centre/extent error, spill inside marked patch & Correct motif placed at the wrong location or scale. \\
+    Path tracking & Bidirectional chamfer distance, length coverage, off-path ink, restart seam gap & Stationary dots, repeated loops, or overdraw. \\
+    Contact \& normals & Force distribution, time above limit, peak load, 95th-pct normal deviation & Acceptable ink drawn under excessive load or oblique scraping. \\
+    Bimanual stability & Pad slip, chart-origin vs.\ CoM drift, occlusion, collisions & Unstable grip masked by a static reference pose. \\
+    Full lifecycle & Sustained ink end, clean withdrawal, transport, settled release & Accurate mark followed by a dropped object (\emph{Demo~09}). \\
+    Solution diversity & $N_{\text{eff}}=\exp(-\sum p_j\log p_j)$ over valid pen paths and holder rolls & Mode collapse or high-variance noise inflating diversity. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Seven-axis decoupled evaluation protocol separating perceptual semantics, geometry, physics, and lifecycle completion.}
+  \label{tab:eval}
+\end{table}
+
+\textbf{Data hygiene, splits, and solver checks.}
+All placements, paraphrases, and decoder outputs derived from a single source sketch stay in the same split; scans of the same physical object are grouped together; LIBERO splits occur strictly at the original demonstration level before insertion. Unseen motif, unseen carrier instance, unseen carrier family, and unseen motif--carrier compositions are reported separately. Policy observations exclude privileged object poses, target silhouettes, future marks, and force diagnostics unless explicitly ablated. Every evaluation suite retains deterministic replay hashes, logs rejected requests alongside completed trials, checks contact-solver sensitivity (e.g., \texttt{impratio} brackets), and reports paired confidence intervals resampled at the independent-trajectory or carrier level across $\ge 3$ seeds.
+
+\section{Pragmatic Three-Stage Sim-to-Real Roadmap}
+
+Rather than assuming zero-shot sim-to-real transfer from an idealized rigid simulator, physical validation will proceed in three tightly scoped stages:
+\begin{enumerate}
+  \item \textbf{Stage 1 --- Single-arm fixed curved surface and Real-to-Sim system identification:} Mount a passive spring-loaded whiteboard marker under Cartesian impedance control on fixed rigid carriers (e.g., cylindrical bottles). Measure actual contact forces, ink-onset thresholds, surface friction, and slip margins directly against simulation, calibrating contact-solver parameters to address the \texttt{impratio} sensitivity observed in our preliminary study ($0/8\to 6/8$ pass swing).
+  \item \textbf{Stage 2 --- Low-cost few-shot real-world co-training:} Adapting BURGER's open-loop trajectory replay on fixed curved objects, collect a compact real demonstration set paired with simulated trajectories to quantify sample efficiency and texture/lighting robustness without requiring heavy teleoperation.
+  \item \textbf{Stage 3 --- Bimanual held-object slip closed-loop (contingent on lab hardware):} Incorporate wrist force-torque or gripper tactile feedback to detect incipient slip during pen contact and reorientation, extending the pipeline to full real-world grasp, draw, and release cycles.
+\end{enumerate}
+
+\section{Four-Phase Research Roadmap and Expected Outcomes}
+
+Table~\ref{tab:timeline} summarizes the four-phase execution plan balancing core 3D bimanual generalization with both exploratory axes and hardware calibration.
+
+\begin{table}[h]
+  \centering\small
+  \begin{tabularx}{\linewidth}{@{}p{2.2cm}Y@{}}
+    \toprule
+    \textbf{Phase} & \textbf{Milestones and deliverables} \\
+    \midrule
+    Phase 1 & Expand calibrated 3D carriers and patch screening; finalize decoupled DINOv3 + contact evaluator; complete \textbf{Stage~I} fixed-curved VLA baselines and \textbf{Exploratory Increment~1} planar stroke-source ablation (with non-shuffled order control). \\
+    Phase 2 & Execute \textbf{Stage~II} pre-grasped bimanual reorientation convention study (fixed hold vs.\ turns vs.\ segmented vs.\ co-motion) and \textbf{Stage~III} autonomous grasp/release compatibility pilots; begin Stage~1 Real-to-Sim marker calibration if hardware is accessible. \\
+    Phase 3 & Complete \textbf{Exploratory Increment~2} (LIBERO embedded mid-transfer vs.\ mixed replay, retention, and wiping transfer); execute Stage~2 fixed-curved real co-training (and Stage~3 slip-loop pilot as lab resources permit); prepare manuscript drafts. \\
+    Phase 4 & Consolidate multi-seed ablations and uncertainty intervals; audit third-party asset licenses and release reproducible benchmark code, split manifests, and verification scripts. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Four-phase research roadmap balancing core 3D bimanual generalization with both exploratory axes.}
+  \label{tab:timeline}
+\end{table}
+
+\textbf{Expected outcomes.}
+(1)~A reproducible, object-agnostic 3D drawing simulation and decoupled seven-axis evaluation benchmark documenting exact generalization breakpoints across curvature, pose tracking, reorientation, and release; (2)~controlled empirical evidence on whether human sketch curation, natural stroke ordering, and learned vector synthesis improve VLA accuracy and multimodality over heuristic synthetic SVGs; (3)~a quantitative test of embedded mid-transfer training versus mixed-task replay for continual skill retention; and (4)~a calibrated Real-to-Sim protocol grounding contact-rich simulation metrics in physical whiteboard-marker experiments. Together, these outcomes sit squarely at the intersection of embodied manipulation, contact-rich control, and computational sketch modeling.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

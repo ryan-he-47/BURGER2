@@ -1,0 +1,202 @@
+[
+  {
+    "id": "peaks",
+    "call": 5,
+    "step": 3675,
+    "move_t_s": 0.95,
+    "waypoint": 1,
+    "fraction": 0.79333,
+    "first_over_N": 1.60343,
+    "tip_at_trip": [
+      453.049,
+      0.059,
+      283.74
+    ],
+    "interrupted_goal": [
+      453.0,
+      -0.0,
+      281.24,
+      -0.0,
+      -0.0
+    ],
+    "discarded": true,
+    "free": true,
+    "peak_N": 1.65446,
+    "after_lift": [
+      453.0,
+      -0.0,
+      293.24,
+      -0.0,
+      -0.0
+    ],
+    "end_step": 3976,
+    "trigger_sample": 147,
+    "next_physics_step_stage": "safety_lift",
+    "first_ink_later_move_call": 6,
+    "next_move_call": 6,
+    "first_ink_later_step": 4666,
+    "first_ink_gap_mm": 0.16476762208356088,
+    "post_trip_peak_N": 1.6544625914994997,
+    "duration_above_ms": 6
+  },
+  {
+    "id": "peaks",
+    "call": 15,
+    "step": 16633,
+    "move_t_s": 4.314,
+    "waypoint": 12,
+    "fraction": 0.79,
+    "first_over_N": 1.6,
+    "tip_at_trip": [
+      479.365,
+      18.504,
+      278.97
+    ],
+    "interrupted_goal": [
+      479.37,
+      18.37,
+      276.596,
+      0.0,
+      0.0
+    ],
+    "discarded": true,
+    "free": true,
+    "peak_N": 1.96494,
+    "after_lift": [
+      479.37,
+      18.37,
+      288.596,
+      0.0,
+      0.0
+    ],
+    "end_step": 16934,
+    "trigger_sample": 666,
+    "next_physics_step_stage": "safety_lift",
+    "first_ink_later_move_call": 16,
+    "next_move_call": 16,
+    "first_ink_later_step": 17591,
+    "first_ink_gap_mm": 0.8397123713007905,
+    "post_trip_peak_N": 1.9649439301882314,
+    "duration_above_ms": 10
+  },
+  {
+    "id": "train_left",
+    "call": 3,
+    "step": 3150,
+    "move_t_s": 2.75,
+    "waypoint": 2,
+    "fraction": 0.408,
+    "first_over_N": 1.61578,
+    "tip_at_trip": [
+      477.067,
+      -0.017,
+      284.093
+    ],
+    "interrupted_goal": [
+      477.0,
+      0.0,
+      281.736,
+      -0.0,
+      0.0
+    ],
+    "discarded": true,
+    "free": true,
+    "peak_N": 1.68621,
+    "after_lift": [
+      477.0,
+      0.0,
+      293.736,
+      -0.0,
+      0.0
+    ],
+    "end_step": 3451,
+    "trigger_sample": 126,
+    "next_physics_step_stage": "safety_lift",
+    "first_ink_later_move_call": 4,
+    "next_move_call": 4,
+    "first_ink_later_step": 4410,
+    "first_ink_gap_mm": 0.1176167708469595,
+    "post_trip_peak_N": 1.6862096683961243,
+    "duration_above_ms": 6
+  },
+  {
+    "id": "train_right",
+    "call": 4,
+    "step": 3245,
+    "move_t_s": 0.74,
+    "waypoint": 1,
+    "fraction": 0.82444,
+    "first_over_N": 1.60667,
+    "tip_at_trip": [
+      479.047,
+      0.038,
+      284.048
+    ],
+    "interrupted_goal": [
+      479.0,
+      -0.0,
+      281.58,
+      -0.0,
+      -0.0
+    ],
+    "discarded": true,
+    "free": true,
+    "peak_N": 1.65799,
+    "after_lift": [
+      479.0,
+      -0.0,
+      293.58,
+      -0.0,
+      -0.0
+    ],
+    "end_step": 3546,
+    "trigger_sample": 129,
+    "next_physics_step_stage": "safety_lift",
+    "first_ink_later_move_call": 5,
+    "next_move_call": 5,
+    "first_ink_later_step": 3944,
+    "first_ink_gap_mm": 0.13941530205654096,
+    "post_trip_peak_N": 1.6579938966189072,
+    "duration_above_ms": 6
+  },
+  {
+    "id": "cue_02",
+    "call": 4,
+    "step": 3410,
+    "move_t_s": 1.12,
+    "waypoint": 1,
+    "fraction": 0.83111,
+    "first_over_N": 1.60281,
+    "tip_at_trip": [
+      459.05,
+      0.053,
+      283.842
+    ],
+    "interrupted_goal": [
+      459.0,
+      -0.0,
+      281.351,
+      -0.0,
+      -0.0
+    ],
+    "discarded": true,
+    "free": true,
+    "peak_N": 1.64991,
+    "after_lift": [
+      459.0,
+      -0.0,
+      293.351,
+      -0.0,
+      -0.0
+    ],
+    "end_step": 3711,
+    "trigger_sample": 136,
+    "next_physics_step_stage": "safety_lift",
+    "first_ink_later_move_call": 5,
+    "next_move_call": 5,
+    "first_ink_later_step": 4302,
+    "first_ink_gap_mm": 0.15384145368332586,
+    "post_trip_peak_N": 1.6499125693087535,
+    "duration_above_ms": 6
+  }
+]

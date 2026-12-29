@@ -1,0 +1,78 @@
+{
+  "offline": true,
+  "checks": [
+    {
+      "id": "smile",
+      "width": 1380,
+      "video_decode": true,
+      "controls": true,
+      "cameras": 4,
+      "calls": 3,
+      "no_page_overflow": true
+    },
+    {
+      "id": "worm",
+      "width": 1380,
+      "video_decode": true,
+      "controls": true,
+      "cameras": 4,
+      "calls": 24,
+      "no_page_overflow": true
+    },
+    {
+      "id": "eight",
+      "width": 1380,
+      "video_decode": true,
+      "controls": true,
+      "cameras": 4,
+      "calls": 23,
+      "no_page_overflow": true
+    },
+    {
+      "id": "smile_resume",
+      "width": 1380,
+      "video_decode": true,
+      "controls": true,
+      "cameras": 4,
+      "calls": 25,
+      "no_page_overflow": true
+    },
+    {
+      "id": "smile",
+      "width": 390,
+      "video_decode": true,
+      "controls": true,
+      "cameras": 4,
+      "calls": 3,
+      "no_page_overflow": true
+    },
+    {
+      "id": "worm",
+      "width": 390,
+      "video_decode": true,
+      "controls": true,
+      "cameras": 4,
+      "calls": 24,
+      "no_page_overflow": true
+    },
+    {
+      "id": "eight",
+      "width": 390,
+      "video_decode": true,
+      "controls": true,
+      "cameras": 4,
+      "calls": 23,
+      "no_page_overflow": true
+    },
+    {
+      "id": "smile_resume",
+      "width": 390,
+      "video_decode": true,
+      "controls": true,
+      "cameras": 4,
+      "calls": 25,
+      "no_page_overflow": true
+    }
+  ],
+  "errors": []
+}

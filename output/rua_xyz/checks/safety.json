@@ -1,0 +1,115 @@
+{
+  "source": "offline_fixture",
+  "label": "Known test inputs, excluded from model results",
+  "proof": {
+    "verified": true,
+    "live_arrays": 15,
+    "action_sha256": "d92b12e66959acb2b3d52ea2c9d7dcc0ca0217d3bd026489d3e74c2a943c3647",
+    "qpos_sha256": "d731a0eb83d065f53fb61a137f379589424878e026d0f3a39feaa3b0d3aa6e51",
+    "force_sha256": "5df63866ece795b2b686584c88756b7d76940e0b208195f1a626a6de89a26c6f",
+    "step_sha256": "dd8c7f3414f823d4e8b3547942bf6c971e6b54e78c6003450f1ce04f7637ba56"
+  },
+  "trigger": {
+    "call": 9,
+    "step": 5298,
+    "move_t_s": 4.796,
+    "waypoint": 1,
+    "fraction": 0.82017,
+    "first_over_N": 1.60204,
+    "tip_at_trip": [
+      470.051,
+      0.05,
+      283.784
+    ],
+    "interrupted_goal": [
+      470.0,
+      -0.0,
+      281.294,
+      -0.0,
+      -0.0
+    ],
+    "discarded": true,
+    "free": true,
+    "peak_N": 1.6485,
+    "after_lift": [
+      470.0,
+      -0.0,
+      293.294,
+      -0.0,
+      -0.0
+    ],
+    "end_step": 5599,
+    "trigger_sample": 211,
+    "next_physics_step_stage": "safety_lift",
+    "first_ink_later_move_call": 11,
+    "next_move_call": 11,
+    "first_ink_later_step": 6079,
+    "first_ink_gap_mm": 0.1479736954827012,
+    "post_trip_peak_N": 1.6484953457376497,
+    "duration_above_ms": 6
+  },
+  "speed_tests": [
+    {
+      "speed_mm_s": 2,
+      "trip_N": 1.60203,
+      "peak_N": 1.63965,
+      "clear": true
+    },
+    {
+      "speed_mm_s": 12,
+      "trip_N": 1.60897,
+      "peak_N": 1.66158,
+      "clear": true
+    },
+    {
+      "speed_mm_s": 25,
+      "trip_N": 1.60584,
+      "peak_N": 1.66981,
+      "clear": true
+    },
+    {
+      "speed_mm_s": 45,
+      "trip_N": 1.6333,
+      "peak_N": 1.71453,
+      "clear": true
+    }
+  ],
+  "rejected_unchanged": 5,
+  "synthetic_force_bin_test": {
+    "bins": 8,
+    "offset": 2,
+    "N": [
+      [
+        0.017,
+        1.69
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.047,
+        0.9
+      ]
+    ]
+  },
+  "recalled": true,
+  "output_hz": 5,
+  "guard_hz": 500,
+  "partial_ticks": 1,
+  "recovery_contact_ms": 1166,
+  "recovery_peak_N": 0.882,
+  "input_schema_sha256": "bd9a49cdcd294cff928e8e0fbaf0c83ad3c1419437156fd71a8d45241f9f3a7f"
+}

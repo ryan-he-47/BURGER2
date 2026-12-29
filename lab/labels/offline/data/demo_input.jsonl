@@ -1,0 +1,8 @@
+{"id":"d001","asset":"bottle","category":"lightning","size":"large","position":"lower right","source_id":"6500000000000001","mode":"follow","frame":"upright_patch_v1","accepted":true}
+{"id":"d002","asset":"ycb_apple","category":"tree","size":"small","position":"bottom center","source_id":"6500000000000002","mode":"track","frame":"upright_patch_v1","accepted":true}
+{"id":"d003","asset":"bottle","category":"heart","size":"large","position":"lower left","source_id":"6500000000000003","mode":"hold","frame":"upright_patch_v1","accepted":true}
+{"id":"d004","asset":"ycb_apple","category":"cat","position":"top center","source_id":"6500000000000004","mode":"track","frame":"upright_patch_v1","accepted":true}
+{"id":"d005","asset":"bottle","category":"star","size":"large","source_id":"6500000000000005","mode":"follow","frame":"upright_patch_v1","accepted":true}
+{"id":"d006","asset":"ycb_apple","category":"smiley face","size":"small","position":"upper left","source_id":"6500000000000006","mode":"track","frame":"upright_patch_v1","accepted":false}
+{"id":"d007","asset":"bottle","category":"dragon","size":"large","position":"middle right","source_id":"6500000000000007","mode":"track","frame":"upright_patch_v1","accepted":true}
+{"id":"d008","asset":"ycb_apple","category":"cloud","size":"small","position":"top center","source_id":"6500000000000008","mode":"follow","frame":"upright_patch_v1","accepted":true}

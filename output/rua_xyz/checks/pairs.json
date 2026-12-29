@@ -1,0 +1,101 @@
+[
+  {
+    "pair": [
+      "fish_right",
+      "fish_left"
+    ],
+    "prompt_equal": false,
+    "observe": {
+      "camera_equal": [
+        true,
+        true,
+        true
+      ],
+      "changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "telemetry_equal": true
+    },
+    "pick_up": {
+      "camera_equal": [
+        true,
+        true,
+        true
+      ],
+      "changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "telemetry_equal": true
+    }
+  },
+  {
+    "pair": [
+      "train_left",
+      "train_right"
+    ],
+    "prompt_equal": false,
+    "observe": {
+      "camera_equal": [
+        true,
+        true,
+        true
+      ],
+      "changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "telemetry_equal": true
+    },
+    "pick_up": {
+      "camera_equal": [
+        true,
+        true,
+        true
+      ],
+      "changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "telemetry_equal": true
+    }
+  },
+  {
+    "pair": [
+      "cue_01",
+      "cue_02"
+    ],
+    "prompt_equal": true,
+    "observe": {
+      "camera_equal": [
+        true,
+        true,
+        true
+      ],
+      "changed_rgb_pixels": [
+        0,
+        0,
+        0
+      ],
+      "telemetry_equal": true
+    },
+    "pick_up": {
+      "camera_equal": [
+        false,
+        false,
+        true
+      ],
+      "changed_rgb_pixels": [
+        459,
+        1143,
+        0
+      ],
+      "telemetry_equal": true
+    }
+  }
+]

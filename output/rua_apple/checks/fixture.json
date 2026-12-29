@@ -1,0 +1,66 @@
+{
+  "source": "engineering_fixture",
+  "method": "Manually specified hand and pen paths, no model. Four invalid motions consumed no steps.",
+  "initial_mm": [
+    464.0,
+    -14.0,
+    157.99207063783416
+  ],
+  "raised_mm": [
+    463.9955466275947,
+    -14.121265775138392,
+    256.89670093582566
+  ],
+  "returned_mm": [
+    463.7625560782591,
+    -14.019164523701443,
+    157.82398957916112
+  ],
+  "lift_mm": 98.9046302979915,
+  "midair_pad_N": [
+    11.93,
+    11.95
+  ],
+  "trigger": {
+    "call": 12,
+    "step": 5419,
+    "move_t_s": 0.738,
+    "waypoint": 1,
+    "fraction": 0.52857,
+    "first_over_N": 1.60212,
+    "tip_at_trip": [
+      464.057,
+      -13.97,
+      295.05
+    ],
+    "interrupted_goal": [
+      464.0,
+      -14.0,
+      292.6,
+      -0.0,
+      -0.0
+    ],
+    "discarded": true,
+    "free": true,
+    "peak_N": 1.67031,
+    "after_lift": [
+      464.0,
+      -14.0,
+      304.6,
+      -0.0,
+      -0.0
+    ],
+    "end_step": 5720
+  },
+  "log_recall": true,
+  "explicit_recontact_ms": 794,
+  "done_preserves_command": true,
+  "replay": {
+    "verified": true,
+    "live_arrays": 15,
+    "action_sha256": "7336946fa3efcc9960f4dc219ef6992cb7caad4c7c9c1f1108083fb550bb90c8",
+    "qpos_sha256": "7310b65e14a764ee9a88820bc3b1f38e0a79fbaf5bd16ed8277232af4b75de6e",
+    "force_sha256": "f8ea246137726220eaa6c777e0f672ce9f8451708c3d6e089a5db2f18a6237ba",
+    "step_sha256": "9cf7879c15d9be4ff6d424bd0310033c25e7a9606e67519b6718fddc21ec3a39"
+  }
+}

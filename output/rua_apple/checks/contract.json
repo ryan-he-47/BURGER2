@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-29T07:27:13.864784+00:00",
+  "contract": {
+    "model_requested": "gpt-6.3-astra",
+    "cases": [
+      "smile",
+      "worm",
+      "eight"
+    ],
+    "source_sha256": {
+      "lab/apple/PROTOCOL.md": "44c1d394395e01e26a49f595e060ad841d6a1a153f13914621671bc84696cd58",
+      "lab/apple/apple_agent.py": "a760e7bdba8ac435647cbc7bbdc11cd2c895910825f85ed2a18d9229e9aa2c84",
+      "lab/apple/apple_station.py": "f1c8b54fd1a66614e15b1f76f1a97712dd09dd887a01a891797eac7ad5470d8f",
+      "lab/apple/apple_spec.py": "a826059f67a08493596f26507fae423d9e6eedaa77f5187169050dd5b726cee9",
+      "lab/apple/apple_view.py": "5d887a8e342828a79e5886325db0c0c97264ef1010466b9bcb1053cd49da6c59",
+      "lab/apple/run.ps1": "9162463f431ad7c7ece3653d3f289c52d203c73ac3a9011706d7160495f20580",
+      "lab/dual/physics.py": "b277ce12f0b763337bd55c79f5040f618c558322463b343e09ee56e097336719",
+      "lab/dual/rig.py": "eaf4a38ca1bbf750cdb4d9f7da5a361e9ac6db8fe785263609a35c5fa1341e05",
+      "lab/cartesian/xyz_station.py": "cc646aa66f1405e3df24433afd7aa1a5a6a77d5caa0910c0b9408ab9b9b1b58e",
+      "lab/scale/station.py": "a38a127a734bf70d6785a6ccbe5b3bcbcbf7e1c3ea166fc02269e280a94eaaca",
+      "pilot/zero/astra.py": "10c475c3d6cb280f057993e459b83acd147c931aa7abdc9012f00e8f1f76edff"
+    },
+    "prompts": {
+      "smile": "22d4133f73874c291d2e80624b9c29cbd173b2ace3b6d54365399a9f3696145c",
+      "worm": "62b239e79c75027c5974e11f8ac3fc688b7bfbf29d65c21aeea58b90201b0fe9",
+      "eight": "652abaf3608171d16b6cdc8eafe602775a0898b4aac20dce26950c6b72c79bde"
+    }
+  }
+}

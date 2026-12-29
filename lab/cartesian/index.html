@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BURGER2 · Finding the surface</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap"><b>BURGER2 &nbsp; / &nbsp; WORLD XYZ</b><nav><a href="REPORT.md">Report</a><a href="PROTOCOL.md">Protocol</a><a href="scores.csv">CSV</a></nav></div></header>
+<main class="wrap">
+<div class="over">GPT-6.3 ASTRA &nbsp; / &nbsp; TWO PANDA ARMS &nbsp; / &nbsp; SIMULATION</div>
+<h1>Finding the surface</h1>
+<p class="lead">The pen follows world-space targets. The agent chooses X, Y, Z, tilt, speed and holder roll. It receives camera views and force feedback. Bottle dimensions, surface coordinates and automatic depth correction are withheld.</p>
+<div id="tabs" role="group" aria-label="Choose a trial"></div>
+<section><div class="row"><h2 id="title"></h2><a id="prompt">Original prompt</a></div>
+<p id="goal"></p>
+<div class="pair"><div class="film"><video id="film" playsinline controls preload="metadata" aria-label="Simulated bimanual joint-action replay at five times speed"></video>
+<div class="row"><span>Verified replay &nbsp; / &nbsp; 5×</span><a id="mp4">Open film ↗</a></div></div>
+<div class="card"><div class="row"><b>World XYZ</b><small id="extent"></small></div><img id="xyz" alt="New world-space ink trace">
+<div class="row"><b>Earlier surface chart</b><small>Separate session</small></div><img id="chart" alt="Older surface-chart ink trace">
+<p class="small">Actual marks on the same 10 mm grid. The agent saw neither unwrapped map.</p></div></div>
+<div id="numbers"></div>
+<p id="reading"></p></section>
+<section><div class="over">INTERACTION LOG</div><div class="row"><h2>What happened on each move?</h2><nav><a id="permalink">Link to call</a><a id="raw">Calls</a><a id="trace">Raw forces</a></nav></div>
+<p class="small">Select a call to see the camera images and the force summary received by the agent. Red markers identify interrupted calls. The full-rate trace was logged offline.</p>
+<div class="card">
+<div class="choices"><button id="prev" aria-label="Previous call">←</button><select id="call" aria-label="Tool call"></select><button id="next" aria-label="Next call">→</button><button id="jump">Watch from call ↑</button></div>
+<div id="events"></div>
+<p id="result"></p>
+<div id="images"></div>
+<div id="chartHeader" class="row"><h3>Normal force (N)</h3><small>500 Hz guard &nbsp; / &nbsp; 5 Hz feedback</small></div>
+<div class="legend"><span>━ Measured</span><span>● 200 ms peak</span><span>● 200 ms mean</span><span>┄ 1.60 N limit</span></div>
+<canvas id="force" role="img" aria-label="Force over time and model-visible bin values"></canvas>
+<p id="times" class="small"></p>
+<div id="summary"></div>
+<div id="after"></div>
+<div id="pathCard" hidden>
+<div class="row"><h3>Where the pen went</h3><nav id="angles" aria-label="View the path"><button>3D</button><button>XY</button><button>YZ</button><button>XZ</button></nav></div>
+<p class="small" id="waypoints"></p>
+<canvas id="path" role="img" aria-label="World-space path in millimetres. Drag to rotate the view or use the preset view buttons."></canvas>
+<div class="keys"><span>┄ Submitted</span><span>━ Measured tip</span><span>━ Ink contact</span><span class="stopkey">┄ Cancelled</span><span class="stopkey">━ Safety lift</span></div>
+<p class="small">Drag to rotate. The command targets the unloaded nib. The measured centre moves with the spring. Distances are in world millimetres. The simulation logs supply this view after the trial.</p></div>
+<details><summary>Exact arguments and response</summary><pre id="json"></pre></details>
+<details><summary>Agent's final statement</summary><p id="statement"></p></details></div></section>
+<section><div class="over">ALL TRIALS</div><div class="row"><h2>Execution and recovery</h2><nav><a href="assets/signal-pair.png">Signal pair</a><a href="#peaks/15">Inspect a restart</a><a href="recovery.png">See the join</a><a href="interruptions.json">Trip records</a></nav></div>
+<div class="card scroll"><table><thead><tr><th>Task</th><th>Moves</th><th>Turns</th><th>Ink time</th><th>W, mm</th><th>H, mm</th><th>Layout</th><th>Angle p95</th><th>Peak N</th><th>Trips</th><th>Near</th><th>Returned</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="small">Layout checks both spans against the requested size within 4 mm and the centre within 2.5 mm. A pass alone says nothing about the motif or stroke closure. Angle p95 is the 95th percentile of misalignment between the pen and the scanned surface normal during ink contact.</p>
+<p class="small">Near counts trips where a later commanded move first left ink within 2 mm of the interruption point on the bottle. A nearby touch may be a probe. It does not establish that the agent repaired a stroke.</p></section>
+<footer>Fixed grasp and release skills · Tool-axis inverse kinematics · Compliant nib · No real robot or policy training</footer>
+</main><script src="assets/data.js"></script><script src="path.js"></script><script src="plot.js"></script></body></html>

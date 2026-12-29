@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BURGER2 · 双臂曲面绘图实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#182f3b;font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1190px;margin:auto;padding:0 28px 36px}nav,.row,.pair,header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{padding:22px 0;border-bottom:1px solid #cad6d4}
+.brand{font:800 21px/1.15 "Segoe UI",sans-serif;letter-spacing:-.5px;margin-right:auto;color:#0f6657}nav a{font-size:14px;color:#41606b;text-decoration:none;margin-left:12px}
+h1,h2,h3,p{margin:0}header{padding:27px 0 22px;justify-content:space-between}h1{font-size:clamp(26px,3vw,40px);line-height:1.25;letter-spacing:-1px}
+h2{font-size:25px;line-height:1.4}h3{font-size:17px}p{color:#52666d}small{font-size:13px;color:#47626e}button,select{font:inherit;font-size:14px;background:white;border:1px solid #cad5d2;color:#193a42;padding:7px 13px;border-radius:9px;cursor:pointer}
+button[aria-pressed=true]{background:#14685b;color:white;border-color:#14685b}button:hover,select:hover{border-color:#128478}video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#0e1b26}
+.hero{display:grid;grid-template-columns:2.65fr minmax(265px,1fr);gap:20px}.side{background:#fff;border:1px solid #dae1dd;border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.side button{display:block;text-align:left;padding:9px 12px;width:100%;font-size:15px;margin:6px 0}.side b{font-size:20px}.side p{font-size:14px}.badge{border-radius:6px;padding:3px 9px;font:600 13px/1.5 "Segoe UI","Microsoft YaHei";color:#175f55;background:#d6ede3}
+section{padding:30px 0 8px}section>p{margin:9px 0 17px}.num{font:600 14px/1.6 Consolas,monospace;color:#137364;letter-spacing:1px;margin-right:12px}
+.box{background:white;border:1px solid #dae1dd;border-radius:15px;padding:18px 20px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:15px}.window{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:16px}
+canvas{width:100%;aspect-ratio:1;display:block;background:#f5f5ef;border-radius:10px;margin:8px 0}dl{display:grid;grid-template-columns:auto auto;font-size:15px;margin:6px 0;gap:5px}dt{color:#66767c}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ok{color:#156555}.fail{color:#a63e24}.row{gap:8px}.row label{font-size:14px;color:#63797f}.label{font-size:14px;display:flex;justify-content:space-between;align-items:center}.key{font-size:13px;display:flex;gap:13px;margin-left:auto}.key span:before{content:"";display:inline-block;width:17px;height:4px;background:#c09343;vertical-align:middle;margin-right:5px}.key span+span:before{background:#134961}
+.muted{color:#626f71;font-size:14px}table{width:100%;border-collapse:collapse;background:white;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}th,td{padding:11px 12px;border-bottom:1px solid #e1e7e3;white-space:nowrap}th{font-weight:500;color:#55717a;font-size:14px}td:first-child,th:first-child{text-align:left}tr:last-child td{border:none}
+.table{overflow-x:auto;margin:14px 0 8px}.fine{font-size:14px;line-height:1.85}footer{padding:20px 0 7px;font-size:13px;color:#576c75;margin-top:20px;border-top:1px solid #cbd8d6}
+@media(max-width:900px){.hero,.compare{grid-template-columns:1fr}.side{display:block}.side button{display:inline-block;width:auto;margin-right:5px}.side p{margin-top:10px}header{gap:8px}main{padding:0 16px 26px}.side b{font-size:17px}nav a{margin:0 5px}.box{padding:12px}.key{margin-left:0}}
+@media(max-width:520px){.brand{width:100%}.window{grid-template-columns:1fr}.window canvas{max-width:280px;margin:10px auto}h2{font-size:21px}.row{gap:5px}.row label{display:flex;flex-direction:column}select{max-width:95vw}.side button{font-size:13px}body{font-size:15px}}
+.signal{padding:10px 14px;border-left:3px solid #409184;color:#215a53;background:#e4f0ec;border-radius:0 7px 7px 0;font-size:15px;margin:12px 0 16px}
+.cam img{width:100%;aspect-ratio:4/3;border-radius:9px;display:block;background:#d8e3e1}.cam{min-width:0}.cam h3{margin:0 0 7px}
+.sensorGrid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:18px;align-items:center}
+.sensorGrid dl{font-size:14px}#tick{padding-top:13px}#cams{margin-top:14px}#prompt{margin:15px 0;color:#19373c}
+@media(max-width:820px){.sensorGrid{grid-template-columns:1fr 1fr}.sensorGrid>div:last-child{grid-column:span 2}.sensorGrid dl{max-width:460px}}
+@media(max-width:520px){.sensorGrid{display:block}.cam{margin:14px 0}.sensorGrid dl{font-size:13px}}
+</style>
+<main>
+<nav><span class="brand">BURGER2 <small>　实验工作台</small></span><a href="#video">仿真回放</a><a href="#grasp">抓点</a><a href="#strokes">笔迹</a><a href="#layout">布局</a><a href="#policy">相机</a><a href="#extra">换原稿</a><a href="#notes">数据</a></nav>
+<header id="video"><h1>一只手转动物体，另一只手画画</h1><span class="badge">MuJoCo 双臂示范　·　无模型训练</span></header>
+<div class="hero">
+<video id="v" controls playsinline preload="metadata" aria-label="双臂绘图仿真回放"></video>
+<div class="side"><div><small>选择录像</small><div id="clips"></div></div>
+<div><b id="metric"></b><p id="caption"></p></div>
+<p>两台 Panda 和一个自由刚体。抓持靠接触力，绘制臂装有弹簧笔尖。所有动作均从关节目标重放核验。</p></div></div>
+<section id="grasp"><h2><span class="num">01</span>画得更宽，手指会挡住笔吗？</h2>
+<p>让同一条鱼沿瓶身延伸。改变弧长，比较预设抓点与按整条笔路筛出的抓点。鱼的笔顺和比例保持不变。</p>
+<div class="box"><div class="row"><label>目标弧长</label><div id="width" class="row"></div><label>持物策略 <select id="gm"><option value="track">边画边转</option><option value="between">换笔时转动</option><option value="hold">保持不转</option></select></label></div>
+<div class="table"><table><thead><tr><th>抓点方案</th><th>轴向位置</th><th>笔与手指碰撞峰值</th><th>笔尖对瓶身峰值</th><th>夹持相对位移</th><th>验收</th></tr></thead><tbody id="gt"></tbody></table></div>
+<p id="why" class="fine"></p></div><p class="signal" id="graspResult"></p></section>
+<section id="strokes"><h2><span class="num">02</span>笔尖受力合适，线就一定画对了吗？</h2>
+<p>左图跟踪瓶子或苹果的实测位姿。右图默认保留相同的持物指令和力反馈，让画笔按起笔前的物体位姿绘制。可以切换对照。</p>
+<div class="row"><label>物体 <select id="asset"><option value="bottle">瓶子</option><option value="ycb_apple">苹果</option></select></label>
+<label>图案 <select id="motif"><option value="fish">鱼</option><option value="smiley face">笑脸</option><option value="worm">虫子</option><option value="heart">心形</option></select></label>
+<label>右图 <select id="cm"><option value="frozen_pen">画笔忽略物体运动</option><option value="hold">持物不转</option><option value="between">换笔时转动</option></select></label>
+<div class="key"><span>目标笔路</span><span>实测墨迹</span></div></div>
+<div class="compare" id="cp"></div>
+<p class="signal" id="pairedResult"></p><p class="muted">每张方框宽 36 毫米。覆盖率按目标曲线长度加权，判断周围 0.75 毫米内有无实测墨迹。笔尖法向力达标时间只统计绘制阶段，范围为 0.15 至 1.60 牛。</p></section>
+<section id="layout"><h2><span class="num">03</span>换个位置或大小，指令和墨迹如何对应？</h2><p>探索 108 条实测记录。方位以物体上的青色标记为准，三角形标示上方。两种图案各用同一张真人草图，便于隔离位置和尺寸。</p>
+<div class="box"><div class="row"><label>物体 <select id="la"><option value="ycb_apple">苹果</option><option value="bottle">瓶子</option></select></label>
+<label>图案 <select id="lc"><option value="smiley face">笑脸</option><option value="fish">鱼</option></select></label>
+<label>尺寸 <select id="ls"><option value="small">小</option><option value="medium">中</option><option value="large">大</option></select></label>
+<label>位置 <select id="lp"></select></label></div><div class="compare" style="align-items:center"><div id="lv"></div><div><small>对应的中英文指令</small><h3 id="zh"></h3><p id="en" style="margin:10px 0"></p><p class="fine">小、中、大对应草图外接框长边占方框边长的 28%、40%、52%。九个锚点分别沿两轴偏移 0 或 ±19%。改变画法时不会暗改目标位置。</p></div></div></div></section>
+<section id="policy"><h2><span class="num">04</span>动作模型实际会看到什么？</h2>
+<p>直接从另一批四条 LeRobot 示范读取。两张鱼的指令一致，换了真人原稿。可以比较两种画法的实测墨迹，再查看任意一条示范的原始相机帧。</p>
+<div class="compare" id="fishPair"></div>
+<div class="box" style="margin-top:15px"><div id="which" class="row"></div><div id="tick" class="row"></div>
+<h3 id="prompt"></h3>
+<div id="cams" class="sensorGrid"><div class="cam"><h3>场景相机</h3><img id="front" alt="原始场景相机帧"></div>
+<div class="cam"><h3>绘制臂腕部相机</h3><img id="wrist" alt="原始腕部相机帧"></div>
+<div><h3>这一个控制时刻</h3><dl id="telemetry"></dl><p class="fine">两张 320 × 240 的 RGB 图、关节与笔尖状态、任务文字。动作是下一步的关节和夹爪目标。这里的阶段按钮只用于查看记录。</p></div></div>
+</div></section>
+<section id="extra"><h2><span class="num">05</span>换一批真人草图，效果怎样？</h2>
+<p>本地 QuickDraw 子集每类已取最先被识别且结构有效的 1,000 张。我们在十个类别内排除用过的原稿，按固定散列排序各取两张，不再按画法或执行结果挑选。每张都在瓶子和苹果上画中号居中的图案。</p>
+<div class="row"><label for="srcChoice">原稿</label><select id="srcChoice"></select><span class="fine" id="rawDesc"></span><div class="key"><span>目标笔路</span><span>实测墨迹</span></div></div>
+<div class="compare" id="replicas"></div><p class="signal" id="replicaSummary"></p></section>
+<section id="notes"><h2><span class="num">06</span>这批数据能说明什么？</h2>
+<p>改变容差，看看结论对验收线有多敏感。下方统计覆盖主组全部首轮尝试，包括失败记录。</p>
+<div class="box"><div class="row"><label>中心与长边容差</label><div id="tol" class="row"></div></div><p class="signal" id="tolText"></p><p id="distText" class="fine"></p></div>
+<div class="compare"><div class="box"><h3>按动作计数</h3><p class="fine">主组 128 次执行中，125 次通过。108 个布局条件包含在主组中。加上另外 24 次控制对照，共 152 次。侧倾和环绕是独立诊断，不能和主组相加当作独立考题。</p><p class="fine" id="pack"></p></div>
+<div class="box"><h3>按语言计数</h3><p class="fine" id="langs"></p><p class="fine">搭配是否合常理、研究价值如何，仍留给二次复筛。硬性验收只检查执行和标签约束。</p></div></div>
+<p class="fine">这里展示的是能读取物体位姿和接触力的示范控制器。抓持点只在给定接近方向上搜索。质量、惯量、摩擦和笔尖刚度均为仿真假设，未做真机标定。放大镜头、展开图和指标来自仿真记录，不作为策略输入。</p>
+</section>
+<footer>BURGER2　·　MuJoCo Menagerie Panda　/　Google Scanned Objects　/　YCB　/　Google Quick, Draw!　/　项目自制 SVG　·　仅供本地研究</footer>
+</main>
+<script>
+const DATA=/*DATA*/;
+const $=id=>document.getElementById(id),sel=id=>$(id).value,fmt=(v,d=2)=>Number(v).toFixed(d),pc=x=>fmt(x*100,1)+'%';
+const keys=['瓶身环绕画鱼','苹果画虫子','瓶子画小鱼'];
+const details=[['208° 的图案跨度','沿瓶身弧长 120 毫米。左下角按接触顺序展开墨迹，右侧相机跟随平移。3 倍速。'],['6 笔画一条虫子','使用项目自制 SVG。支撑臂轻微转动苹果，换笔时笔尖离开表面。2 倍速。'],['同一张鱼的原稿','使用 QuickDraw 真人草图，长边 18.72 毫米。右侧在收笔后显示物体表面。2 倍速。']];
+function buttons(node,arr,def,fn){arr.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{[...node.children].forEach(c=>c.setAttribute('aria-pressed',c===b));fn(i)};node.append(b)});node.children[def].click()}
+buttons($('clips'),keys,0,i=>{$('v').poster=DATA.movies[i].poster;$('v').src=DATA.movies[i].src;$('metric').textContent=details[i][0];$('caption').textContent=details[i][1]});
+let width=120;
+function band(){let rows=['fixed','chosen'].map(k=>DATA.bands[k+'_'+width+'_'+sel('gm')]);$('gt').innerHTML=rows.map((r,i)=>'<tr><td>'+(i?'自动选点':'原始抓点')+'</td><td>'+fmt(r.grasp,0)+' mm</td><td>'+fmt(r.collision)+' N</td><td>'+fmt(r.peak)+' N</td><td>'+fmt(r.shift)+' mm</td><td class="'+(r.ok?'ok':'fail')+'">'+(r.ok?'通过':r.collision?'碰撞':'滑移')+'</td></tr>').join('');
+$('why').textContent=rows[0].grasp===rows[1].grasp?'原始抓点已有足够的笔路间隙，两套方案选择同一处。':('把抓点向瓶底移 '+fmt(rows[1].grasp-rows[0].grasp,0)+' 毫米后，'+(rows[1].ok?'这一条通过了接触、抓持和图案验收。':'碰撞消失了，但夹持相对位移超过 3 毫米。')); }
+buttons($('width'),[72,90,105,120].map(x=>x+' mm'),3,i=>{width=[72,90,105,120][i];band()});$('gm').onchange=band;
+function chart(node,r,title,layout){node.innerHTML='<div class="label"><h3>'+title+'</h3><b class="'+(r.ok?'ok':'fail')+'">'+(r.ok?'通过':'未通过')+'</b></div><div class="window"><canvas height="640" width="640"></canvas><dl></dl></div>';
+let c=node.querySelector('canvas').getContext('2d');c.translate(320,320);c.scale(14.5,-14.5);c.strokeStyle='#548e83';c.lineWidth=.15;c.strokeRect(-18,-18,36,36);c.beginPath();c.moveTo(-1,19);c.lineTo(0,20);c.lineTo(1,19);c.closePath();c.stroke();
+c.lineWidth=.4;c.strokeStyle='#c09343';c.lineJoin='round';c.lineCap='round';for(let line of r.ref){c.beginPath();for(let [x,y] of line)c.lineTo(x,y);c.stroke()}
+c.fillStyle='#134961';c.beginPath();for(let [x,y] of r.ink){c.moveTo(x+.21,y);c.arc(x,y,.21,0,2*Math.PI)}c.fill();
+let metrics=layout?[['中心偏差',fmt(r.dc)+' mm'],['长边偏差',fmt(r.dw)+' mm'],['笔迹覆盖率',pc(r.cov)],['笔尖力峰值',fmt(r.peak)+' N']]:[['笔迹覆盖率',pc(r.cov)],['偏离目标的墨迹',pc(r.ex)],['受力达标时间',pc(r.force)],['滚转跨度',fmt(r.roll,1)+'°'],['夹持相对位移',fmt(r.shift)+' mm']];
+node.querySelector('dl').innerHTML=metrics.map(v=>'<dt>'+v[0]+'</dt><dd>'+v[1]+'</dd>').join('')}
+function draw(){let cp=$('cp');cp.replaceChildren();for(let mode of ['track',sel('cm')]){let node=document.createElement('div');node.className='box';cp.appendChild(node);chart(node,DATA.samples[[sel('asset'),sel('motif'),'large','center',mode].join('|')],mode==='track'?'边画边转，跟踪物体':$('cm').selectedOptions[0].text,false)}}
+for(let k of ['asset','motif','cm'])$(k).onchange=draw;draw();
+for(let [i,k] of ['upper left','top center','upper right','middle left','center','middle right','lower left','bottom center','lower right'].entries())$('lp').add(new Option(['左上','上中','右上','左中','居中','右中','左下','下中','右下'][i],k));
+function lay(){let t=DATA.samples[[sel('la'),sel('lc'),sel('ls'),sel('lp'),'track'].join('|')];chart($('lv'),t,'实测表面坐标',true);$('zh').textContent=t.zh;$('en').textContent=t.en}
+for(let k of ['la','lc','ls','lp'])$(k).onchange=lay;lay();
+$('graspResult').textContent='同一张鱼，四种弧长、三种策略。固定抓点通过 '+DATA.passed_fixed+'/12，自动选点通过 '+DATA.passed_chosen+'/12。换笔时转动也能通过最宽任务，尚不能断言必须边画边转。';
+let frozen=DATA.matched.frozen_pen;
+$('pairedResult').textContent='在 8 组配对中，忽略物体运动时，受力达标时间平均为 '+pc(frozen.means.draw_in_band)+'，笔迹覆盖率却只有 '+pc(frozen.means.coverage_075)+'。8 次都没通过验收。';
+function card(parent){let node=document.createElement('div');node.className='box';parent.append(node);return node}
+for(const [i,r] of DATA.examples.slice(0,2).entries())chart(card($('fishPair')),r.chart,'鱼 '+(i?'B':'A')+'　·　'+r.n+' 个时刻',true);
+let episode=0,tick=3;
+function showCamera(){const r=DATA.examples[episode],snap=r.frames[tick];$('prompt').textContent=r.task;
+for(const name of ['front','wrist'])$(name).src=snap[name];
+$('telemetry').innerHTML=[['帧序号',snap.index+' / '+(r.n-1)],['时间',fmt(snap.seconds)+' s'],['两指位置之和',fmt(snap.gap)+' mm'],['下一步开口目标',fmt(snap.jawGoal)+' mm'],['笔尖弹簧压缩量',fmt(snap.spring)+' mm']].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')}
+buttons($('which'),['瓶上画鱼 A','瓶上画鱼 B','苹果上画笑脸','苹果上画虫子'],episode,i=>{episode=i;showCamera()});
+buttons($('tick'),['初始','抬起','起笔','绘制中','收笔','放回后'],tick,i=>{tick=i;showCamera()});
+const names={butterfly:'蝴蝶',cat:'猫',cloud:'云',fish:'鱼',flower:'花',lightning:'闪电','smiley face':'笑脸',star:'星星',sun:'太阳',tree:'树'};
+for(let [i,r] of DATA.replicas.entries())$('srcChoice').add(new Option((names[r.cat]||r.cat)+' '+(i%2?'B':'A')+(Object.values(r.objects).every(x=>x.ok)?'':'　·　有失败'),i));
+function showReplica(){const r=DATA.replicas[Number(sel('srcChoice'))],cp=$('replicas');cp.replaceChildren();$('rawDesc').textContent='QuickDraw '+r.source+(r.strokes?'　·　'+r.strokes+' 笔':'');
+for(let [k,t] of [['bottle','瓶子'],['ycb_apple','苹果']]){let x=r.objects[k],node=card(cp);if(x.error)node.textContent=t+'未完成　'+x.error;else chart(node,x,t,true)}}
+let rs=DATA.replicaStats;$('srcChoice').onchange=showReplica;showReplica();
+let sens=DATA.sensitivity;
+buttons($('tol'),sens.layout.map(x=>fmt(x.tol_mm)+' mm'),2,i=>{const x=sens.layout[i];$('tolText').textContent='有 '+x.within+' / '+sens.total+' 条墨迹落在方框里，中心与长边偏差都不超过 '+fmt(x.tol_mm)+' 毫米。这里只重算布局，保存的验收记录仍用 0.75 毫米。'});
+$('distText').textContent='笔迹覆盖率另计。给目标线周围留 0.75 毫米，平均覆盖率为 '+pc(sens.mean_coverage_075)+'。缩到 0.15 毫米后，降到 '+pc(sens.mean_coverage_015)+'。高覆盖率也可能伴随尺寸错误。';
+$('replicaSummary').textContent=rs.raw_sources+' 张新原稿共 '+rs.requests+' 次，首轮 '+rs.accepted+' 次通过。对仅有布局超差的原稿减速重试，通过 '+DATA.retime.resample.rescued+'/'+DATA.retime.resample.eligible+'。上图保留首轮结果。这组只测换稿后的合成稳定性。';
+$('pack').textContent='LeRobot 回读已核验 '+DATA.verified.episodes+' 条、'+DATA.verified.frames.toLocaleString()+' 个时刻的双视角图像与动作。';
+$('langs').textContent='每条主组示范配 6 种中文和 6 种英文句式。另有 '+DATA.lang.free_proposed+' 条模型自由改写，其中 '+DATA.lang.free_pass_rules+' 条通过当前规则。改写共用物理记录，不增加示范数。';
+</script></html>

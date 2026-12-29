@@ -1,0 +1,58 @@
+{
+  "smile": {
+    "frames": 148,
+    "width": 1600,
+    "height": 900,
+    "fps": 25,
+    "codec": "h264",
+    "seconds": 5.92,
+    "reference_frame_mae": {
+      "0": 1.5628976851851852,
+      "122": 1.6682516203703703,
+      "147": 1.7095854166666666
+    },
+    "sha256": "eb4bff39e78cc28a1f7c8957c0a41d6ec5bfd7270e4adb7d5fa8d5ff914548f5"
+  },
+  "worm": {
+    "frames": 631,
+    "width": 1600,
+    "height": 900,
+    "fps": 25,
+    "codec": "h264",
+    "seconds": 25.24,
+    "reference_frame_mae": {
+      "0": 1.5707574074074073,
+      "353": 1.6712530092592592,
+      "630": 1.6874476851851852
+    },
+    "sha256": "4c5b19548c7a0bcfbaaebf76e2589000768cc7ba88130e82c4ff87729fbe1628"
+  },
+  "eight": {
+    "frames": 394,
+    "width": 1600,
+    "height": 900,
+    "fps": 25,
+    "codec": "h264",
+    "seconds": 15.76,
+    "reference_frame_mae": {
+      "0": 1.5425671296296297,
+      "208": 1.7092287037037037,
+      "393": 1.6445407407407406
+    },
+    "sha256": "6112145f92d6a61512b343f44bdb5c2bc709ca3cd2eff272d7996623783e6b81"
+  },
+  "smile_resume": {
+    "frames": 473,
+    "width": 1600,
+    "height": 900,
+    "fps": 25,
+    "codec": "h264",
+    "seconds": 18.92,
+    "reference_frame_mae": {
+      "0": 1.571979861111111,
+      "258": 1.6354953703703703,
+      "472": 1.68465
+    },
+    "sha256": "ead34290b34e08109a1052f5060ed27993800cf92a0b676f23b8afb2be55bf58"
+  }
+}

@@ -1,0 +1,58 @@
+# Local runtimes, external caches, and downloaded 3D scans
+/tmp/
+/assets/scans/*
+!/assets/scans/*.json
+
+# Model weights, binary arrays, datasets, videos, and packaged archives
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.npz
+*.npy
+*.parquet
+*.hdf5
+*.h5
+*.zip
+*.tar.gz
+*.tgz
+*.glb
+*.mp4
+*.webm
+*.mov
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Python, Node, and editor junk
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+node_modules/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Credentials and local env files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12

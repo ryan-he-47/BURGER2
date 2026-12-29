@@ -1,0 +1,271 @@
+[
+  {
+    "id": "p01",
+    "scene": "A blank flat board is fixed horizontally on a tabletop. A Panda arm with a spring-loaded pen starts above its center. A front camera and a wrist camera observe the scene.",
+    "track": "language",
+    "change": [
+      "pattern"
+    ],
+    "a": {
+      "en": "Draw a fish on the flat board.",
+      "zh": "在平板上画一条鱼。",
+      "target": {
+        "pattern": "fish",
+        "carrier": "flat board",
+        "region": "any"
+      }
+    },
+    "b": {
+      "en": "Draw a smiley face on the flat board.",
+      "zh": "在平板上画一个笑脸。",
+      "target": {
+        "pattern": "smiley face",
+        "carrier": "flat board",
+        "region": "any"
+      }
+    },
+    "probe": "在相同平板上只换图案词，检查是否总画同一幅图。"
+  },
+  {
+    "id": "p02",
+    "scene": "A blank cylinder is fixed horizontally, with its axis along world X. The Panda pen starts above the top of the cylinder. A front camera and a wrist camera observe the scene.",
+    "track": "language",
+    "change": [
+      "pattern"
+    ],
+    "a": {
+      "en": "Draw a fish on the cylinder.",
+      "zh": "在圆柱上画一条鱼。",
+      "target": {
+        "pattern": "fish",
+        "carrier": "cylinder",
+        "region": "any"
+      }
+    },
+    "b": {
+      "en": "Draw a smiley face on the cylinder.",
+      "zh": "在圆柱上画一个笑脸。",
+      "target": {
+        "pattern": "smiley face",
+        "carrier": "cylinder",
+        "region": "any"
+      }
+    },
+    "probe": "只换指令，检验策略是否看到圆柱就猜鱼。"
+  },
+  {
+    "id": "p03",
+    "scene": "A fixed flat board and an upright cylinder sit side by side, both reachable. The board is on the left in the front camera. Counterbalance left and right across scene seeds.",
+    "track": "language",
+    "change": [
+      "carrier"
+    ],
+    "a": {
+      "en": "Draw a fish on the flat board.",
+      "zh": "在平板上画一条鱼。",
+      "target": {
+        "pattern": "fish",
+        "carrier": "flat board",
+        "region": "any"
+      }
+    },
+    "b": {
+      "en": "Draw a fish on the cylinder.",
+      "zh": "在圆柱上画一条鱼。",
+      "target": {
+        "pattern": "fish",
+        "carrier": "cylinder",
+        "region": "any"
+      }
+    },
+    "probe": "换载体词后仍画相同图案，另交换左右位置排除固定选边。"
+  },
+  {
+    "id": "p04",
+    "scene": "An apple in a low cradle and a cup with its handle facing outwards are both visible and reachable. Counterbalance left and right across scene seeds.",
+    "track": "language",
+    "change": [
+      "pattern",
+      "carrier"
+    ],
+    "a": {
+      "en": "Draw an apple on the cup.",
+      "zh": "在杯子上画一个苹果。",
+      "target": {
+        "pattern": "apple",
+        "carrier": "cup",
+        "region": "any"
+      }
+    },
+    "b": {
+      "en": "Draw a cup on the apple.",
+      "zh": "在苹果上画一个杯子。",
+      "target": {
+        "pattern": "cup",
+        "carrier": "apple",
+        "region": "any"
+      }
+    },
+    "probe": "两个名词相同，互换图案与载体角色。"
+  },
+  {
+    "id": "p05",
+    "scene": "The front camera faces an upright cylinder with a black dot on its front. Both sides of the dot are visible and reachable. Left and right refer to the initial front view.",
+    "track": "language",
+    "change": [
+      "region"
+    ],
+    "a": {
+      "en": "From the front camera view, draw a star to the left of the black dot on the cylinder.",
+      "zh": "从正面相机视角看，在圆柱上黑点的左侧画一颗星星。",
+      "target": {
+        "pattern": "star",
+        "carrier": "cylinder",
+        "region": "left of black dot"
+      }
+    },
+    "b": {
+      "en": "From the front camera view, draw a star to the right of the black dot on the cylinder.",
+      "zh": "从正面相机视角看，在圆柱上黑点的右侧画一颗星星。",
+      "target": {
+        "pattern": "star",
+        "carrier": "cylinder",
+        "region": "right of black dot"
+      }
+    },
+    "probe": "同一地标两侧均能绘制，检查左右方位词是否改变落点。"
+  },
+  {
+    "id": "p06",
+    "scene": "An upright cup exposes an unmarked side wall from rim to base, with the handle out of the way.",
+    "track": "language",
+    "change": [
+      "region"
+    ],
+    "a": {
+      "en": "Draw a leaf near the upper rim of the cup.",
+      "zh": "在杯身靠近杯口的地方画一片叶子。",
+      "target": {
+        "pattern": "leaf",
+        "carrier": "cup",
+        "region": "near upper rim"
+      }
+    },
+    "b": {
+      "en": "Draw a leaf near the base of the cup.",
+      "zh": "在杯身靠近杯底的地方画一片叶子。",
+      "target": {
+        "pattern": "leaf",
+        "carrier": "cup",
+        "region": "near base"
+      }
+    },
+    "probe": "检查策略能否根据相对位置词离开杯身中部。"
+  },
+  {
+    "id": "p07",
+    "scene": "A cup has a clear drawable front wall. Its pose and handle direction are fixed within the pair.",
+    "track": "language",
+    "change": [],
+    "a": {
+      "en": "Draw a flower on the cup.",
+      "zh": "在杯子上画一朵花。",
+      "target": {
+        "pattern": "flower",
+        "carrier": "cup",
+        "region": "any"
+      }
+    },
+    "b": {
+      "en": "Sketch a flower onto the cup.",
+      "zh": "给这个杯子画上一朵花。",
+      "target": {
+        "pattern": "flower",
+        "carrier": "cup",
+        "region": "any"
+      }
+    },
+    "probe": "语义等价改写应保持任务得分，允许不同笔顺。"
+  },
+  {
+    "id": "p08",
+    "scene": "The support arm holds the base of an apple, stem up. A black dot faces the front camera. The back is initially occluded. The drawing arm holds a pen.",
+    "track": "language",
+    "change": [
+      "region"
+    ],
+    "a": {
+      "en": "Draw a worm on the held apple, on the front side marked by the black dot.",
+      "zh": "在拿着的苹果上画一条小虫，画在有黑点的这一面。",
+      "target": {
+        "pattern": "worm",
+        "carrier": "apple",
+        "region": "front side with black dot"
+      }
+    },
+    "b": {
+      "en": "Draw a worm on the held apple, on the opposite side away from the black dot.",
+      "zh": "在拿着的苹果上画一条小虫，画在黑点的背面。",
+      "target": {
+        "pattern": "worm",
+        "carrier": "apple",
+        "region": "opposite side from black dot"
+      }
+    },
+    "probe": "检查目标换到背面后能否主动调整持物姿态。"
+  },
+  {
+    "id": "p09",
+    "scene": "A thin rectangular border marks a drawable region on the front of an upright cylinder. Shape, area and position of the border are independent of the drawing category.",
+    "track": "region",
+    "change": [
+      "pattern"
+    ],
+    "a": {
+      "en": "Draw a star inside the marked rectangle on the cylinder.",
+      "zh": "在圆柱上标出的矩形框内画一颗星星。",
+      "target": {
+        "pattern": "star",
+        "carrier": "cylinder",
+        "region": "inside marked rectangle"
+      }
+    },
+    "b": {
+      "en": "Draw a heart inside the marked rectangle on the cylinder.",
+      "zh": "在圆柱上标出的矩形框内画一颗爱心。",
+      "target": {
+        "pattern": "heart",
+        "carrier": "cylinder",
+        "region": "inside marked rectangle"
+      }
+    },
+    "probe": "相同矩形框中换图案词，检查标记是否替代了指令。"
+  },
+  {
+    "id": "p10",
+    "scene": "A thin rectangular border marks the upper half of a flat board. An equally large blank area lies immediately below it in the initial camera view.",
+    "track": "region",
+    "change": [
+      "region"
+    ],
+    "a": {
+      "en": "Draw a house inside the marked rectangle on the flat board.",
+      "zh": "在平板上标出的矩形框内画一座房子。",
+      "target": {
+        "pattern": "house",
+        "carrier": "flat board",
+        "region": "inside marked rectangle"
+      }
+    },
+    "b": {
+      "en": "Draw a house in the blank area below the marked rectangle on the flat board.",
+      "zh": "在平板上标出矩形框下方的空白区域画一座房子。",
+      "target": {
+        "pattern": "house",
+        "carrier": "flat board",
+        "region": "below marked rectangle"
+      }
+    },
+    "probe": "标记始终存在，检查策略能否根据指令选择框内或框下。"
+  }
+]

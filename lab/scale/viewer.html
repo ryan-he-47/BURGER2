@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BURGER2 · 曲面绘制实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#152c33;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1230px;margin:auto;padding:34px 3.3vw 70px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:3px solid #162b37;padding-top:12px}header b{letter-spacing:.11em}a{color:#086959}h1{font-size:clamp(26px,4vw,42px);margin:0;letter-spacing:-.03em}h2{margin:32px 0 8px}p{margin:5px 0 15px;color:#455b62}small{font-size:13px;color:#516771}button,select{color:inherit;border:1px solid #b7c3c1;background:transparent;border-radius:7px;padding:8px 13px;font:inherit;cursor:pointer}button.on{background:#124f4b;border-color:#124f4b;color:white}nav{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:13px 0}#pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:white;border:1px solid #d8e0dc;overflow:hidden;border-radius:12px}article{padding:12px 15px}.card img,.card canvas{width:100%;display:block;aspect-ratio:4/3}canvas{background:#f8fafc}.card header{border:0;font-size:14px;gap:5px;padding:10px 13px}.card b{font-size:15px;letter-spacing:0}.tag{color:#126a5b}.bad{color:#b23c21}figure{margin:0}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}figure p{font-size:13px;line-height:1.5;margin:6px 0}figure a{font-size:13px}video{border-radius:12px;width:100%;max-height:560px;background:#172934}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:6px}.strip img{object-fit:cover}hr{border:0;border-top:1px solid #c2ceca;margin:32px 0}details{margin-top:18px}summary{cursor:pointer}#note{color:#536565}footer{margin-top:40px;font-size:13px} @media(max-width:850px){#pairs,#grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:500px){#grid{grid-template-columns:1fr}article{padding:9px}.card header{padding:8px}#pairs{gap:7px}main{padding-top:18px}#pairs article{font-size:13px}}
+</style><main>
+<header><b>BURGER2　/　曲面绘制实验</b><a href="demo/between.mp4">观看宽幅绘制回放 ↗</a></header>
+<h1>只改一个词，动作怎么变？</h1>
+<p>每行从同一初始状态出发，左侧为原任务。其余三项分别改变图案、位置或大小。画面来自双臂 MuJoCo 回放。</p>
+<nav id="row"><button class="on">瓶子 · 鲸鱼</button><button>苹果 · 蜜蜂</button></nav><div id="pairs"></div>
+<p id="note"></p>
+<details><summary>看长笔画如何抬笔、转动物体、接着画</summary>
+<video controls playsinline preload="none" poster="demo/between.png" src="demo/between.mp4"></video>
+<p>120 毫米圆柱弧面，三倍速。第一笔中断三次，接笔处最大实测间距约 0.064 毫米。该段是独立的宽幅压力测试。</p></details>
+<hr>
+<h2>32 条指令与实际落墨</h2>
+<p>12 条双臂、20 条固定支撑。30 条达到预定阈值，另外两条仍在这里。复核标记提醒检查含糊词义、极短笔画或小模型分歧。</p>
+<nav id="mode"><button class="on">落墨近景</button><button>物体全景</button><button>展开笔迹与原稿</button></nav>
+<nav><select id="rig" aria-label="工位"><option value="">全部工位</option><option value="same">同侧双臂</option><option value="fixed">固定支撑</option></select>
+<select id="status" aria-label="质量"><option value="">全部结果</option><option value="core">常规通过</option><option value="challenge">通过但复核</option><option value="failed_physics">未通过</option></select>
+<select id="lang" aria-label="语言"><option value="zh">中文</option><option value="en">English</option></select><b id="count"></b></nav>
+<p id="hint"></p><div id="grid"></div>
+<footer>固定支撑的检查视角隐藏了机械臂。黄色杯的内壁为黄色。两种苹果共用“苹果”这一称谓。展开视图仅供评测，蓝绿色代表原稿，深色代表按接触记录重建的墨迹。<br>
+<a href="pilot/joined.jsonl">逐条记录</a>　<a href="pilot/summary.json">汇总</a>　<a href="station_check.json">双臂对照</a>　<a href="../../lab/scale/README.md">复现说明</a></footer></main>
+<script>
+const d=/*PAYLOAD*/, el=x=>document.getElementById(x), groups=[...new Set(d.variants.map(x=>x.base))], tr={category:'换图案',position:'换位置',size:'换大小',core:'通过',challenge:'复核',failed_physics:'未通过'};
+let row=0,mode=0;
+const img=(x,k)=>'<img loading="lazy" src="pilot/photos/'+x.id+'/'+k+'.png" alt="'+x.text.zh+'">';
+function card(x,pair=false){
+ const f=document.createElement('figure');f.className='card';
+ const z=x.axis||x.route, label=pair?(x.axis?tr[x.axis]:'原始指令'):tr[z], a=x.metrics?.layout;
+ let info=pair?(x.axis?'墨迹独有部分 '+Math.round(x.unique_changed_ink*100)+'%':'基准动作'):'尺寸误差 '+a.span_error_mm.toFixed(2)+' mm · 覆盖 '+(x.metrics.coverage_075*100).toFixed(1)+'%';
+ f.innerHTML='<header><b class="'+(x.passed?'tag':'bad')+'">'+label+'</b><small>'+((x.rig=='fixed')?'固定支撑':'同侧双臂')+'</small></header>'+(mode===2?'<canvas width="400" height="300"></canvas>':img(x,mode?'object':'detail'))+'<article>'+x.text[el('lang').value]+'<p>'+info+'</p>'+(x.rig==='fixed'?'':'<div class="strip">'+['head','wrist','support_wrist'].map(k=>img(x,k)).join('')+'</div>')+'<a href="pilot/'+x.episode+'">查看记录 ↗</a></article>';
+ if(mode===2){
+ const c=f.querySelector('canvas').getContext('2d');c.translate(50,0); c.scale(.96,.96);c.translate(6,6);c.strokeStyle='#99aeac';c.strokeRect(0,0,300,300);
+ c.strokeStyle='#23a798';c.lineWidth=5;c.lineJoin='round';for(let line of x.goal){c.beginPath();line.forEach(([u,v])=>c.lineTo(u,v));c.stroke()}
+ c.fillStyle='#142d44';for(let [u,v] of x.ink){c.beginPath();c.arc(u,v,1.45,0,7);c.fill()}
+ }return f;
+}
+function refresh(){
+ let group=d.variants.filter(x=>x.base===groups[row]),src=d.orig.find(x=>x.id===groups[row]);
+ el('pairs').replaceChildren(card({...src,text:group[0].original},true),...group.map(x=>card(x,true)));
+ el('note').textContent='三个相机在起始时刻的画面逐像素核对。控制命令从第 '+group[0].first_command_difference_s+' 秒开始分化。独有部分按 0.2 毫米网格去重，计算距原任务墨迹超过 0.75 毫米的点占比。';
+ let list=d.orig.filter(x=>(!el('rig').value||x.rig===el('rig').value)&&(!el('status').value||x.route===el('status').value));
+ el('count').textContent=list.length+' / 32';el('grid').replaceChildren(...list.map(x=>card(x)));
+ el('hint').textContent=mode===2?'展开坐标系内对照。浅绿色为原稿，深色为实际接触。':'双臂样本下方依次为前上方、执笔腕、持物腕三个同步视角。';
+}
+for(let k of ['row','mode'])Array.from(el(k).children).forEach((b,i)=>b.onclick=()=>{for(let btn of el(k).children)btn.classList.toggle('on',b===btn);if(k==='row')row=i;else mode=i;refresh()});
+for(let k of ['rig','lang','status'])el(k).onchange=refresh;
+refresh()
+</script></html>

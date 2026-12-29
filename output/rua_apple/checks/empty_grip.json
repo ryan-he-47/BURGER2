@@ -1,0 +1,32 @@
+{
+  "source": "engineering_fixture",
+  "tests": [
+    {
+      "scene": "smile",
+      "object_displacement_mm": [
+        0.003048735968775418,
+        -0.011590335044159517,
+        -0.14882466844227338
+      ],
+      "hand_lift_mm": 90.0
+    },
+    {
+      "scene": "worm",
+      "object_displacement_mm": [
+        0.0030487359645121614,
+        -0.011590335044221689,
+        -0.14882466844207443
+      ],
+      "hand_lift_mm": 90.0
+    },
+    {
+      "scene": "eight",
+      "object_displacement_mm": [
+        0.0030487359623521115,
+        -0.011590335044257216,
+        -0.148824668442046
+      ],
+      "hand_lift_mm": 90.0
+    }
+  ]
+}

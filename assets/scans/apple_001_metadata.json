@@ -1,0 +1,153 @@
+{
+ "schema": "anyco-omniobject3d-object-v8",
+ "asset_id": "apple/apple_001",
+ "sha256": "20a383100ece733703562213a614f69228b5e2810ff92290737d80fb4b769ade",
+ "category": "apple",
+ "caption": "Summary: A red apple Appearance: A dark red apple, roughly textured, with a wrinkled skin and a deeply sunken and purplish tip, the whole slightly crumpled and air-dried; with symmetry Material: crude fibre, rough epidermis Style: real Function: eaten directly or after peeling",
+ "caption_source": "official OmniObject3D English annotation",
+ "view_selection": {
+  "method": "all successful official 24-view renders in official order",
+  "global_seed": 1117,
+  "view_seed": 1784168746,
+  "selected_indices": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "excluded": [],
+  "all_view_alpha_consistency_median": 1.0
+ },
+ "point_cloud": {
+  "source": "ply_files/16384/apple/apple_001/pcd_16384.ply",
+  "source_points": 16384,
+  "file_path": "pointclouds.npz",
+  "partial_coordinates": "official Blender camera frame",
+  "partial_construction": "official-camera projection of the official complete point cloud, official alpha filtering, then local z-buffer visibility",
+  "alpha_dilation_pixels": 3,
+  "z_buffer_cell_size": 4,
+  "z_buffer_depth_tolerance": 0.01,
+  "minimum_points": 1024,
+  "partial_is_strict_complete_subset": true,
+  "point_seed": 4239740039
+ },
+ "mesh": {
+  "source_archive": "/raw/raw_scans/apple.tar.gz",
+  "source_member": "./apple_001/Scan/Scan.obj",
+  "file_path": "mesh.npz",
+  "official_raw_vertices": 1249999,
+  "official_raw_faces": 2499994,
+  "cached_vertices": 50002,
+  "cached_faces": 100000,
+  "simplification": "Open3D quadric decimation after exact seam welding",
+  "target_faces": 100000
+ },
+ "raw_to_render_alignment": {
+  "method": "official fixed axes plus origin-preserving max-abs scale",
+  "fixed_axes": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "raw_max_abs": 41.532104,
+  "render_aabb": [
+   [
+    -0.4,
+    -0.4,
+    -0.4
+   ],
+   [
+    0.4,
+    0.4,
+    0.4
+   ]
+  ],
+  "scale": 0.009631103687884439,
+  "matrix": [
+   [
+    0.009631103687884439,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -0.009631103687884439,
+    0.0
+   ],
+   [
+    0.0,
+    0.009631103687884439,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "mesh_point_metrics": {
+   "target_to_source_median": 0.006825038711278925,
+   "target_to_source_p95": 0.014088626671508661,
+   "source_to_target_median": 0.004888276769463252,
+   "source_to_target_p95": 0.010010954451198694
+  }
+ },
+ "official_render": {
+  "source_archive": "/raw/blender_renders_24_views/img/apple.tar.gz",
+  "source_views": 24
+ },
+ "views": [
+  0,
+  2,
+  3,
+  5,
+  6,
+  8,
+  9,
+  11,
+  12,
+  14,
+  15,
+  17,
+  18,
+  20,
+  21,
+  23
+ ]
+}

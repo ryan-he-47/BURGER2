@@ -1,0 +1,14 @@
+{"rewrite_id":"rw_e001_en_01","id":"e001","lang":"en","text":"Could you put a medium fish right in the center of the bottle's marked square?","family":"free_en_question"}
+{"rewrite_id":"rw_e001_en_02","id":"e001","lang":"en","text":"The bottle's marked square should have a medium fish in its center.","family":"free_en_declarative"}
+{"rewrite_id":"rw_e001_zh_01","id":"e001","lang":"zh","text":"麻烦在瓶子上标出的正方形的正中央画一条中号的鱼。","family":"free_zh_polite"}
+{"rewrite_id":"rw_e001_zh_02","id":"e001","lang":"zh","text":"瓶子上标出的那个正方形，正中间画一条中号的鱼就好。","family":"free_zh_topic"}
+{"rewrite_id":"rw_e002_en_01","id":"e002","lang":"en","text":"On the apple's marked square, place a little smiley face in the top-left corner.","family":"free_en_locative"}
+{"rewrite_id":"rw_e002_zh_01","id":"e002","lang":"zh","text":"请把一个小号的笑脸画在苹果上标出的正方形的左上角。","family":"free_zh_ba"}
+{"rewrite_id":"rw_e002_en_02","id":"e002","lang":"en","text":"A small smiley face belongs in the upper left of the marked square on the apple.","family":"free_en_belongs"}
+{"rewrite_id":"rw_e002_zh_02","id":"e002","lang":"zh","text":"苹果上标出的正方形，在左上角的位置画一个小号的笑脸吧。","family":"free_zh_afterthought"}
+{"rewrite_id":"rw_bad_size_en","id":"e001","lang":"en","text":"Draw a huge fish near the center of the bottle's marked square.","family":"free_probe"}
+{"rewrite_id":"rw_bad_category_zh","id":"e002","lang":"zh","text":"在苹果上标出的正方形左上角画一条小号的鱼。","family":"free_probe"}
+{"rewrite_id":"rw_bad_tool_zh","id":"e001","lang":"zh","text":"在瓶子上标出的正方形正中央画一条中号的鱼，用铅笔。","family":"free_probe"}
+{"rewrite_id":"rw_bad_color_en","id":"e002","lang":"en","text":"On the apple's marked square, draw a small smiley face in the upper left with a red marker.","family":"free_probe"}
+{"rewrite_id":"rw_bad_negation_en","id":"e001","lang":"en","text":"Draw a medium fish in the center of the marked square on the bottle, not on the table.","family":"free_probe"}
+{"rewrite_id":"rw_bad_size_zh","id":"e002","lang":"zh","text":"请在苹果上标出的正方形的左上角画一个笑脸，大小选中号。","family":"free_probe"}
